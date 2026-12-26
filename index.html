@@ -4,23 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arko Fernanda Wibawa</title>
-<meta name="description" content="Internet engineering student in Bandar Lampung, Indonesia. Networking labs, computer vision projects, and two published papers.">
-<meta name="theme-color" content="#0e161a">
+<meta name="description" content="Internet engineering student. Networks, machine learning, and the servers behind them. First place at AITeC VIII 2026.">
+<meta name="theme-color" content="#0a0b0c">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Arko Fernanda Wibawa">
-<meta property="og:description" content="Networking labs, computer vision projects, and two published papers.">
+<meta property="og:description" content="Networks, machine learning, and the servers behind them.">
 <meta property="og:url" content="https://bibulbul.github.io/">
 <meta property="og:image" content="https://bibulbul.github.io/img/og.jpg">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230e161a'/><path d='M4 27 13 5h6l9 22h-6l-1.700-4.500h-8.600L10 27zm9.400-9h5.200L16 10.800z' fill='%23f2b33d'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230a0b0c'/><path d='M12 4h8v4h-8zM8 8h4v20H8zM20 8h4v20h-4zM12 16h8v4h-8z' fill='%23ffa93d'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
-<link rel="preload" as="image" href="img/dusk-sky.webp">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..700&family=Bodoni+Moda:opsz,wght@6..96,400..700&family=Martian+Mono:wdth,wght@75..112.5,400..800&display=swap">
 <link rel="stylesheet" href="style.css">
 <script>
   document.documentElement.classList.add('js');
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
 </script>
+<script src="ascii.js" defer></script>
 <script src="main.js" defer></script>
 </head>
 <body>
@@ -28,13 +28,15 @@
 
 <header class="bar">
   <a class="bar-name" href="#top">Arko Fernanda</a>
+  <button class="pause" type="button" hidden>Pause motion</button>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav id="nav" aria-label="Main">
     <a href="#about">About</a>
+    <a href="#skills">Skills</a>
     <a href="#projects">Projects</a>
     <a href="#videos">Videos</a>
     <a href="#papers">Papers</a>
-    <a href="#news">News</a>
+    <a href="#certificates">Certificates</a>
     <a href="#contact">Contact</a>
   </nav>
 </header>
@@ -42,44 +44,775 @@
 <main>
   <section class="hero" id="top" data-scene>
     <div class="stage">
-      <img class="pan sky" src="img/dusk-sky.webp" width="1440" height="2560" alt="Bandar Lampung at dusk, with the city below a line of hills">
-      <h1 class="name"><span class="name-first">Arko</span> <span class="name-last">Fernanda Wibawa</span></h1>
-      <img class="pan city" src="img/dusk-city.webp" width="1440" height="1780" alt="">
-      <p class="hero-role">Internet engineering student in Bandar Lampung, Indonesia</p>
-      <p class="hero-line">I configure routers, train vision models, and publish what I measure.</p>
+      <img class="fit" src="img/room.webp" width="1600" height="1000" alt="A 1960s mainframe room at night, drawn in text characters: tape units along the walls and a glowing amber terminal on a desk">
+      <canvas data-ascii="room" aria-hidden="true"></canvas>
+      <h1>Arko Fernanda Wibawa</h1>
+      <p class="hero-role">Internet engineering student at Politeknik Negeri Lampung, Indonesia</p>
+      <p class="hero-line">I configure routers, train vision models, and run the servers behind them.</p>
     </div>
   </section>
 
   <section class="about" id="about">
     <h2>About</h2>
-    <p class="about-lead">I'm in my fifth semester of Internet Engineering Technology at Politeknik Negeri Lampung. Most of my work sits between computer networks, the Internet of Things, and data analysis.</p>
+    <p class="about-lead">I'm in my fifth semester of Internet Engineering Technology. Most of my work sits between computer networks, machine learning, and the Internet of Things.</p>
     <dl class="now">
       <div><dt>Building</dt><dd>CitySight and WajahKu, two team projects that run vision models on ordinary servers</dd></div>
       <div><dt>Recording</dt><dd>Network lab walkthroughs on YouTube, from BGP to DMVPN</dd></div>
       <div><dt>Organised</dt><dd>The IoT category at Innovation 4Force 2026, an innovation competition with entrants from five countries</dd></div>
-      <div><dt>Looking for</dt><dd>An internship in network engineering, IoT, or data analysis</dd></div>
+      <div><dt>Looking for</dt><dd>An internship in network engineering, IoT, or machine learning</dd></div>
     </dl>
   </section>
 
-  <div id="projects">
-    <h2 class="sr">Projects</h2>
+  <section class="skills" id="skills">
+    <h2>What I work with, and where I used it</h2>
+    <div class="skill-group">
+      <h3>Languages</h3>
+      <dl>
+        <div data-scene>
+          <dt><span aria-hidden="true">           _ggggggggggg_
+         _@@@N@@@@@@@@@@@y
+         3@@  3@@@@@@@@@@@y
+         3@@__g@@@@@@@@@@@E
+         3@@@@@@@@@@@@@@@@E
+     _____________@@@@@@@@E ____
+  _g@@@@@@@@@@@@@@@@@@@@@@E-@@@@@y
+ y@@@@@@@@@@@@@@@@@@@@@@@@E-@@@@@@y
+ @@@@@@@@@@@@@@@@@@@@@@@@@F-@@@@@@@_
+j@@@@@@@@@@@@@@@@@@@@@@@@P g@@@@@@@E
+3@@@@@@@@@@NMMMMMMMMMMMP"_g@@@@@@@@E
+3@@@@@@@@P^_ggggggggggggg@@@@@@@@@@E
+3@@@@@@@P g@@@@@@@@@@@@@@@@@@@@@@@@F
+"@@@@@@@Fq@@@@@@@@@@@@@@@@@@@@@@@@@
+ N@@@@@@-3@@@@@@@@@@@@@@@@@@@@@@@@F
+  M@@@@@-3@@@@@@@@@@@@@@@@@@@@@@N"
+    """" 3@@@@@@@@""""""""""""^`
+         3@@@@@@@@@@@@@@@@E
+         3@@@@@@@@@@@@""@@E
+         J@@@@@@@@@@@y  @@E
+          M@@@@@@@@@@@g@@@"
+            "9MNNNNNNMMP"</span>Python</dt>
+          <dd>Back ends and model training for WajahKu and CitySight, and the song grouping paper</dd>
+        </div>
+        <div data-scene>
+          <dt><span aria-hidden="true">qggggggggggggggggggggggggggggggggggy
+3@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@E
+3@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@E
+3@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@E
+3@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@E
+3@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@E
+3@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@E
+3@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@E
+3@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@E
+3@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@E
+3@@@@@@@@@@@@@@@"^^3@@@@"`   "M@@@@E
+3@@@@@@@@@@@@@@@   J@@P   __   j@@@E
+3@@@@@@@@@@@@@@@   J@@"  =@@@gg@@@@E
+3@@@@@@@@@@@@@@@   J@@y   MN@@@@@@@E
+3@@@@@@@@@@@@@@@   J@@@_    `"N@@@@E
+3@@@@@@@@@@@@@@@   J@@@@gg_    "@@@E
+3@@@@@@@@@@@@@@@   J@@@@@@@@g   J@@E
+3@@@@@@@@@@PM@@@   j@@P"M@@@@F  -@@E
+3@@@@@@@@@   ^"^   @@g    ""^   g@@E
+3@@@@@@@@@g_     _g@@@@g_    __g@@@E
+3@@@@@@@@@@@@ggg@@@@@@@@@@@@@@@@@@@E
+3NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNE</span>JavaScript</dt>
+          <dd>The WajahKu web app in React, and this site</dd>
+        </div>
+        <div data-scene>
+          <dt><span aria-hidden="true">_gggggggggggggggggggggggggggggggggg_
+3@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@E
+3@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@E
+3@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@E
+3@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@E
+3@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@E
+3@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@E
+3@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@E
+3@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@E
+3@@@@F^^^^^^^^^^^^^3@@@P"`    ^"@@@E
+3@@@@L             3@P     __   @@@E
+3@@@@@@@@@-   q@@@@@@    g@@@@gg@@@E
+3@@@@@@@@@L   3@@@@@@    N@@@@@@@@@E
+3@@@@@@@@@L   3@@@@@@_    `"M@@@@@@E
+3@@@@@@@@@L   3@@@@@@@g_      "N@@@E
+3@@@@@@@@@L   3@@@@@@@@@gg_     Q@@E
+3@@@@@@@@@L   3@@@@@@@@@@@@@_   J@@E
+3@@@@@@@@@L   3@@@@@@"MN@@@@"   j@@E
+3@@@@@@@@@L   3@@@@@@    `     _@@@E
+3@@@@@@@@@____@@@@@@@___   ___g@@@@E
+3@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@E
+"NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN"</span>TypeScript</dt>
+          <dd>The CitySight dashboard</dd>
+        </div>
+        <div data-scene>
+          <dt><span aria-hidden="true">     __ggg___  __gggg_ggwmmwgg_
+   g0P"^^^""M@@P"^``^"9Ng_   "9Ng
+  @"        gP          ^Mg     "@_
+ gF        yP             "@_    "g
+ @         @               "@    -@
+ @        qE_____        __g@y   jE
+ @        3@P"C2N_      yPQZ3@   @"
+ 3y       3E  ^""@      @   jF  _@
+ "@       JE     @      3y  3L  gF
+  Q_      jF     @       N_ JE ,@
+  Jg      3L    ,@       `@_JE_@
+   Q_     "g    @"        "@gE@"
+   "g      ?g__gF          "@@"
+    Ny     gP"M@Mg         gMNggwgg
+     Ny  _@C,g@" @F        @___ggM^
+      MmmP NQ__g@Ny       -@"""^
+            `""^ 3@       jF
+                 3@       @"
+                 J@       @
+                 "@      j@
+                  Ng   _g@"
+                   9NmWM"</span>SQL</dt>
+          <dd>PostgreSQL for WajahKu and CitySight</dd>
+        </div>
+        <div data-scene style="--n:2">
+          <dt><span aria-hidden="true">                _gggg_
+             _g@NP"`"Ng_
+         __g@M"`      "Ng_
+      _gg@M"____________M@_
+      @M@@@@@@@@@@@@@@@@@@@g_
+     @@F^N@@@@@@@@@@@@@@@@@@@g
+    g@@F  "@@@@@@@@@@@@@@@@@@@@_
+   ,@@@F    M@@@@@@@@@@@@@@@@@@@g_
+  _@@@@F     "N@@@@@@@@@@@@@@@@@@@y
+  @@@@@F       ?@@@@@@@@@@@@@@@@@@@E
+ g@@@@@F        `N@@@@@@@@@@@@@@@@@E
+q@@@@@@F          "N@@@@@@@@@@@@@@@E
+3@@@@@@F            M@@@@@@@@@@@@@@E
+ N@@@@@F             ^N@@@@@@@@@@@@E
+  "N@@@F               "@@@@@@@@@@@E
+    M@@L                 M@@@@@@@@@E
+     `N@_                 "N@@@@@@@E
+       "@g_                 @@@@@@@E
+         M@_                @L
+          "Ng_              @L
+            "@g_____________@L
+             `MNNNNNNNNNNNNNN-</span>Dart</dt>
+          <dt><span aria-hidden="true">                    _gggggggggg*
+                  _g@@@@@@@@@@"
+                 _@@@@@@@@@@P
+               _g@@@@@@@@@P^
+              g@@@@@@@@@@"
+            _@@@@@@@@@@P
+          _g@@@@@@@@@M^
+         y@@@@@@@@@@"
+       _@@@@@@@@@@P
+     _g@@@@@@@@@@"
+    _@@@@@@@@@@P    _ggggggggggm
+    ?@@@@@@@@M^   _g@@@@@@@@@@"
+     `N@@@@@"    _@@@@@@@@@@P
+       "N@P    _g@@@@@@@@@P^
+         ^    g@@@@@@@@@@"
+            _@@@@@@@@@@P
+            "Q@@@@@@@@@g
+              M@@@@@@@@@@_
+               ^N@@@@@@@@@g_
+                 "@@@@@@@@@@y
+                  `M@@@@@@@@@g_
+                    "NNNNNNNNNNu</span>Flutter</dt>
+          <dd>Banduy Barber, an automatic bookkeeping app made with a friend. I did the back end and some of the front end</dd>
+        </div>
+        <div data-scene style="--n:2">
+          <dt><span aria-hidden="true">  -gggggggggggggggggggggggggggggg-
+   @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+   @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+   @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+   @@@@@F^^^^^^^^^^^^^^^^^^3@@@@@
+   3@@@@E                  j@@@@E
+   3@@@@E   .gggggggggggggg@@@@@F
+   J@@@@@   "@@@@@@@@@@@@@@@@@@@F
+    @@@@@    @@@@@@@@@@@@@@@@@@@
+    @@@@@                  @@@@@
+    @@@@@                  @@@@@
+    @@@@@gggggggggggggy   J@@@@@
+    3@@@@@MMMN@@@@@@@@E   j@@@@E
+    3@@@@E   J@@@@@@@@F   @@@@@F
+    "@@@@@   "MN@@@@NM    @@@@@F
+     @@@@@       ``       @@@@@
+     @@@@@g___        ___g@@@@@
+     @@@@@@@@@@gg__gg@@@@@@@@@@
+     @@@@@@@@@@@@@@@@@@@@@@@@@@
+     7N@@@@@@@@@@@@@@@@@@@@@@NF
+        ^"MMN@@@@@@@@@@NMP"^
+              ""MNMP""</span>HTML</dt>
+          <dt><span aria-hidden="true">qggggggggggggggggggggggggggggggg__
+3@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@_
+3@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@_
+3@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@E
+3@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@E
+3@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@E
+3@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@E
+3@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@E
+3@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@E
+3@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@E
+3@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@E
+3@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@E
+3@@@@@@@@@P^  `9@@M"  `"@@P"  `M@@@E
+3@@@@@@@@F  ,,  3@  ,g  3@  ,g  3@@E
+3@@@@@@@@-  @@ggg@  3@ggg@  4@ggg@@E
+3@@@@@@@@-  @@@@@@_  `"N@@_  `"N@@@E
+3@@@@@@@@-  @@@@@@@g__  %@@g__  N@@E
+3@@@@@@@@-  @@MMM@MM@@   @MM@@  `@@E
+3@@@@@@@@y  9P  j@  9M  _g  9M  _@@E
+"@@@@@@@@@_    _@@g_   _@@g_   _@@@"
+ ?@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@F
+  `9MNNNNNNNNNNNNNNNNNNNNNNNNNNMP`</span>CSS</dt>
+          <dd>This site, written without a framework</dd>
+        </div>
+        <div data-scene>
+          <dt><span aria-hidden="true">               _gggg_
+            _gg@@@@@@gg_
+         __g@@@@@@@@@@@@g__
+       _g@@@@@@@@@@@@@@@@@@g_
+    _g@@@@@@@@@NMMMMN@@@@@@@@@g_
+  _@@@@@@@@@P"        "M@@@@@@@@@_
+  3@@@@@@@P              M@@@@@@@E
+  3@@@@@@"       __       "@@@@@@E
+  3@@@@@F     _g@@@@g_  _g@@@@@@@E
+  3@@@@@     y@@@@@@@@g@@@@@@@@@@E
+  3@@@@E     @@@@@@@@@@@@M fNMF-ME
+  3@@@@E     @@@@@@@@@@@@g y@g/-gE
+  3@@@@@     3@@@@@@@@M@@@@@@@@@@E
+  3@@@@@y     "N@@@@N"  "M@@@@@@@E
+  3@@@@@@_       ^^       _@@@@@@E
+  3@@@@@@@g              g@@@@@@@E
+  "@@@@@@@@@g_        _g@@@@@@@@@"
+    "M@@@@@@@@@gggggg@@@@@@@@@M"
+       "N@@@@@@@@@@@@@@@@@@M"
+         `9N@@@@@@@@@@@@NP^
+            ^MN@@@@@@@P^
+               "MNNP"</span>C++</dt>
+          <dd>ESP32 firmware for sensor readings</dd>
+        </div>
+      </dl>
+    </div>
+    <div class="skill-group">
+      <h3>Machine learning</h3>
+      <dl>
+        <div data-scene>
+          <dt><span aria-hidden="true">
+                         _____
+                      _g@@@@@@@g_
+                    _g@@@@@@@@@@@g
+     _ggggg__       @@@@@@@@@@@@@@g
+   g@@@@@@@@@g_    g@@@@@@@@@@@@@@@_
+ _@@@@@@@@@@@@@y   @@@@@@@@@@@@@@@@E
+ @@@@@@@@@@@@@@@_  @@@@@@@@@@@@@@@@E
+j@@@@@@@@@@@@@@@g  @@@@@@@@@@@@@@@@E
+3@@@@@@@@@@@@@@@@  @@@@@@@@@@@@@@@@E
+J@@@@@@@@@@@@@@@@  @@@@@@@@@@@@@@@@F
+ N@@@@@@@@@@@@@@" j@@@@@@@@@@@@@@@@"
+ `N@@@@@@@@@@@@" _@@@@@@@@@@@@@@@@@
+   "N@@@@@@@@P  _@@@@@@@@@@@@@@@@@"
+     ^"9PP""  _g@@@@@@@@@@@@@@@@@P
+   %g_______gg@@@@@@@@@@@@@@@@@@P
+    "@@@@@@@@@@@@@@@@@@@@@@@@@@"
+     `M@@@@@@@@@@@@@@@@@@@@@@P
+       ^M@@@@@@@@@@@@@@@@@@P^
+          "MN@@@@@@@@@@NP"
+              `""""""`</span>YOLO26</dt>
+          <dd>Fine-tuned to find vehicles in CitySight and acne in WajahKu</dd>
+        </div>
+        <div data-scene>
+          <dt><span aria-hidden="true"> ,__
+ 3@@-
+ 3@@-  ___
+ 3@@-  @@@F
+ 3@@-  @@@F   __
+ 3@@-  @@@F  3@@@
+ 3@@-  @@@F  3@@@   ____
+ 3@@-  @@@F  3@@@   @@@@
+ 3@@-  @@@F  3@@@   @@@@  ,_______
+ 3@@-  @@@F  3@@@   @@@@  3@@@@@@F
+ 3@@-  @@@F  3@@@   @@@@  3@@@@@@F
+ 3@@-  @@@F  3@@@   @@@@  3@@@@@@F
+ 3@@-  @@@F  3@@@   @@@@  3@@@@@@F
+ 3@@-  @@@F  3@@@   @@@@  """"""""
+ 3@@-  @@@F  3@@@   @@@@
+ 3@@-  @@@F  3@@@   ````
+ 3@@-  @@@F  3@@@
+ 3@@-  @@@F   ```
+ 3@@-  @@@F
+ 3@@-  ^""
+ 3@@-
+ """</span>EfficientNet-B0</dt>
+          <dd>Fine-tuned to tell seven skin conditions apart</dd>
+        </div>
+        <div data-scene>
+          <dt><span aria-hidden="true"> o      o
 
-    <section class="cover" data-scene aria-labelledby="p-city">
+ o  o   o o
+   oo oooooo  o
+   o    @  oo         ++++ + + +
+   o   @@@ o          +++  +++++
+  o  o  @   o       + + +  @  ++
+    oo oo o  o o   + ++++ @@@    +
+       o o  oo o    +  +   @  +++
+   o     o o o          ++++  +++
+           o           +  +   ++
+              x           ++
+               x      +     +
+           x xx    xx   x
+              x  x xx x
+          xx    @    x
+           x x @@@ x xx
+            xx  @  x   x
+             xx xxxxx
+           x x   xxx
+          x     x x</span>K-Means</dt>
+          <dd>Grouped 2,500 Spotify songs for a published paper</dd>
+        </div>
+        <div data-scene style="--n:3">
+          <dt><span aria-hidden="true">
+       oo
+    o o
+       o
+  o   oo o  ...      ...
+      o   ..            ..
+oo oo oo..                ..
+    ooo.    oo              .
+  o o ..               ++   ..
+      .        .---.         .
+      .        | ? |         .
+      .        '---'         .
+      .    oo                .+  +
+      ..                ++  ..  +++
+       .                    .  +
+        ..          oo    ..  ++++ +
+          ..            ..+  + +++
+            ...      ...  +  ++  +
+                         +    +
+                          +
+                          +   +   +</span>KNN</dt>
+          <dt><span aria-hidden="true"> o o       o o o ooo    .     //
+    oo  o  o           .     //   .
+oooooo        o  o  o.     //    .
+  o       o         .     //    .
+o    o       o   o .     //    .
+ o o   o oo     o .     //    . +
+        o  o     .     //    . ++ ++
+oo o  o o   o   .     //   . + +   +
+o oo oo   oo   .    //    .      +
+ o   ooo  o  .     //    . +     ++
+   o oo     .     //    . +        +
+  oo o o o .     //    .       +
+   oo o   .     //    .    ++ +++  +
+ o    o  .     //   . +      +     +
+oo  o   .    //    . ++
+o     .     //    . +  + +       + +
+ oo  .     //    . +     +    ++
+o   .     //    .    +    +++
+ o .     //    .   +           ++ +
+  .     //    . +++ +    +++++
+ .    //    .  +++  + +  + ++++
+     //    .     +   +    + + + +</span>SVM</dt>
+          <dt><span aria-hidden="true">                /^\
+                /%\
+               /^#^\
+              /%%*%%\
+               /#^#\
+              /**%**\
+             /#^^#^^#\
+            /**%%*%%**\
+     /^\     /^##^##^\      /^\
+     /%\    /%%**%**%%\     /%\
+    /^#^\  /^##^^#^^##^\   /^#^\
+   /%%*%% /%%**%%*%%**%%\ /%%*%%\
+    /#^#\  /#^^##^##^^#\   /#^#\
+   /**%** /**%%**%**%%**\ /**%**\
+  /#^^#^ /#^^##^^#^^##^^#\ ^^#^^#\
+ /**%%* /**%%**%%*%%**%%**\ %*%%**\
+  /^##^# /^##^^##^##^^##^\ ##^##^\
+     |||        |||         |||
+     |||        |||         |||
+     |||        |||         |||
+________________|||_________________</span>Random Forest</dt>
+          <dd>Compared on heart disease data in a group course project</dd>
+        </div>
+        <div data-scene style="--n:2">
+          <dt><span aria-hidden="true">           _g_
+           @@@wgg___
+          y@F   `""9Mmwgg_gy
+         gP@           _gN@@
+        gF_E       _,pM"` @Mg
+       @" g"   __g#P^     @ 3g
+     _@^  @ _gmP"         @  3y
+    _@^ _@@M"            qE   Ny
+   _@ _pP@Mq_            jF    N_
+ _y@gM"  @  "q_          @      Q_
+q@@P     @    Mg_        @      `@g_
+`9@      @      Mg_      @      _@@F
+  3y    qF       `Mg_   jF   _g#QP`
+   N_   jF         ^Ng  g" _gP^yP
+   `g   @            "Ng@gmP  yP
+    3y  @            __@@@   ,P
+     Q_ @        __g#P"`@   _@
+     "g_E    __g#P"     3  _@
+      3@g__gmP"         3L_@
+      -@@@Q_______      "g@
+       ^" `^""""PPMMmmww@@y
+                        "P^</span>ONNX</dt>
+          <dt><span aria-hidden="true">
+
+
+
+
+
+ __                           ___
+3@@            gg             3@@
+"PP            @@             3@@
+,gy ,gy_ggg_   @@gy  __ggg_   3@@
+3@@ @@@@MM@@g  @@MN y@@MMN@@_ 3@@
+3@@ @@@   `@@L @@   @@____j@@ 3@@
+3@@ @@E    @@F @@  J@@NNNNNNN 3@@
+3@@ @@E    @@F @@g_ Q@g___g_  3@@
+3@@ @@E    @@F M@@@ `M@@@@@M^ 3@@ i:
+ ``  `     ``    `^    ^^^     `  `</span>OpenVINO</dt>
+          <dd>Running those models on servers without a GPU</dd>
+        </div>
+      </dl>
+    </div>
+    <div class="skill-group">
+      <h3>Networks</h3>
+      <dl>
+        <div data-scene>
+          <dt><span aria-hidden="true">
+
+
+
+
+         g                g
+         @-              -@
+    -g   @-  gy      qg  -@   g-
+,y  J@   @-  @E  ,y  J@  -@   @F  y,
+3@  J@   @-  @E  @@  J@  -@   @F  @E
+`^   "   @-  "   `^   "  -@   "   ^
+         "                ^
+      __   _   ___    __    __
+    g@NN  3@  g@MK  y@NNL _@@N@g
+   q@"    3@  N@g_ -@F    @@  "@c
+   `@g__  3@  __Q@  @g__  N@__g@
+    ^MMM  74  MMM"  `9MM-  "MMP^</span>Cisco IOS XE</dt>
+          <dd>BGP, OSPF, DMVPN and VRF Lite labs, recorded on video</dd>
+        </div>
+        <div data-scene>
+          <dt><span aria-hidden="true">               _gggg_
+            _g@@@@@@@@g_
+         _g@@@@@@@@@@@@@@g_
+      _g@@@@@@@@@@@@@@@@@@@@g_
+   _g@@@@@@@@@@@P""MN@@@@@@@@@@g_
+  g@@@@@@@@@@@@_     "MN@@@@@@@@@g
+ J@@@@@@@@@@@@@@@g_     "MN@@@@@@@L
+ 3@@@@@@"  "M@@@@@@@g_     "N@@@@@E
+ 3@@@@@g_     "M@@@@M"      J@@@@@E
+ 3@@@@@@Ngg_     ""     _   J@@@@@E
+ 3@@@@@F "M@gg_      _gg@   J@@@@@E
+ 3@@@@@F   @@@@g    g@@@@   J@@@@@E
+ 3@@@@@F   @@@@@    @@@@@   J@@@@@E
+ 3@@@@@F   @@@@@    @@@@@   J@@@@@E
+ 3@@@@@g_  @@@@@    @@@@@  _@@@@@@E
+ J@@@@@@@@g@@@@@    @@@@@g@@@@@@@@F
+  N@@@@@@@@@@@@@    @@@@@@@@@@@@@@
+   "MN@@@@@@@@@@g__g@@@@@@@@@@@P"
+      "M@@@@@@@@@@@@@@@@@@@@P"
+         "M@@@@@@@@@@@@@@P"
+            "M@@@@@@@@M"
+               "MNNM"</span>MikroTik</dt>
+          <dd>MTCNA certified, July 2026</dd>
+        </div>
+        <div data-scene>
+          <dt><span aria-hidden="true">
+
+                    ygy
+                   _@@@
+          _        g@@F  _
+        y@@g       @@@  g@@y
+      _g@@@"      j@@K  "@@@g_
+     y@@@M^       @@@"   `N@@@y
+   _g@@@F        j@@@      "@@@g_
+  _@@@M^         @@@"       `N@@@_
+ g@@@F          q@@@          "@@@g
+ N@@@_          @@@F          _@@@M
+  ?@@@g_       _@@@         _g@@@P
+   `N@@@_      @@@F        _@@@M^
+     ?@@@g_   _@@@       _g@@@P
+      `N@@@,  g@@F      ,@@@@^
+        M@@K  @@@       N@@P
+          ^  j@@@        ^
+             @@@"
+             MNP</span>NETCONF, RESTCONF</dt>
+          <dd>Reading and changing router settings from Python</dd>
+        </div>
+      </dl>
+    </div>
+    <div class="skill-group">
+      <h3>Servers and IoT</h3>
+      <dl>
+        <div data-scene style="--n:3">
+          <dt><span aria-hidden="true">
+
+              _g
+          _gg@@@
+      __g@@@@@@@-
+  __g@@@@@@@@@@@L
+,g@@@@@@@@@@@@@@E
+`@@@@@@@@@@@@@@@@
+ `M@@@@@@@@@@@P"
+   @@@@@@@M"^ __g_
+   3@@NP"  _g@@@@g
+    "  _gg@@@@@@@@-
+     q@@@@@@@@@P" _
+      N@@@@NP^ _gg@g
+       NM"^ _g@@@@@@@_
+         _g@@@@@@@@@@@g_
+         ^N@@@@@@@@@@@@@gg__   ,ggg
+           "N@@@@@@@@@@@@@@@@@@@@@NF
+             `9N@@@@@@@@@@@@@NM"P"
+                 ^"PMMMMP""^</span>Flask</dt>
+          <dt><span aria-hidden="true"> _gggggggggggggggggggggggggggggggg_
+,@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@_
+3@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@E
+3@@@@@@@@@@M"^     `""9MN@@@@@@@@@@E
+3@@@@@@@@@^              `"@@@@@@@@E
+3@@@@@@@@"     ______     g@@@@@@@@E
+3@@@@@@@@     @@@@@@@@gg_y@@@@@@@@@E
+3@@@@@@@@     @@@@@@@@@@@@@@@@@@@@@E
+3@@@@@@@@     @@@@@@@@@@@@@@@@@@@@@E
+3@@@@@@@@     @@@@@@@@@@@@@@@@@@@@@E
+3@@@@@@@@     @@@@@@@@@@@@@@@@@@@@@E
+3@@@@@@@@     @@@@@@@@@@@@@@@@@@@@@E
+3@@@@@@@@     @@@@@@@@@@@@@@@@@@@@@E
+3@@@@@@@@     @@@@@@@@@@@@@@@@@@@@@E
+3@@@@@@@@     @@@@@@@@@@@@@@@@@@@@@E
+3@@@@@@@@     N@@@@@@@NM"3@@@@@@@@@E
+3@@@@@@@@_     """""`     N@@@@@@@@E
+3@@@@@@@@@_              __@@@@@@@@E
+3@@@@@@@@@@g__     ___gg@@@@@@@@@@@E
+3@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@E
+"@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@F
+ "MNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNM"</span>Celery</dt>
+          <dt><span aria-hidden="true">
+
+                _  __
+               _@@@@_
+        _____ `^^"@""^  ____
+      y@@@@@@@y   `  ,g@@@@@@p.
+_     ^9MNNNMP^     _ "9MNM"^    __/
+3@g__        .gggg@@"         _gg@N"
+ "MN@gg_      `"MN@^       _g@@M"`
+    `"M@@gg_           __g@@P"     _
+jg_     ^9N@@g__    _gg@NP^     _g@F
+"N@@g__     "MN@@gg@@M"     __g@NP"
+   "MN@gg_     `"PP"     _gg@MP^
+_     `"M@@gg_       __g@@M"     __/
+3@gg_     "9N@@gg__gg@NP"     _gg@M"
+ ^9N@@g__     "MN@@MP^    __g@@M"
+     "MN@gg_           _gg@NP"
+        `"M@@gg_   __g@@M"^
+            "9N@@@@@@M"
+                """^</span>Redis</dt>
+          <dd>The CitySight detection pipeline</dd>
+        </div>
+        <div data-scene style="--n:2">
+          <dt><span aria-hidden="true">
+
+
+                yggg
+                3@@@
+        ___ ____{jjj
+       -@@@-@@@E3@@@       ,g
+       -MMM-MMMF4MMM       @@@_
+   qggg-ggg-gggygggg-ggg- J@@@g____
+   3@@@J@@@-@@@E3@@@J@@@- "@@@@@@@@=
+ __jIII_III_III1ZIII_III_,g@@@@@@@"
+3@@@@@@@@@@@@@@@@@@@@@@@@@@@@@""^
+3@@@@@@@@@@@@@@@@@@@@@@@@@@@@F
+"@@@@@@@@@@@@@@@@@@@@@@@@@@@P
+ N@@@@@@@@@@@@@@@@@@@@@@@@@P
+ `@@@@@@@@@@@@@@@@@@@@@@@@"
+  "@@@@@@@@@@@@@@@@@@@@@P
+    M@@@@@@@@@@@@@@@@M"
+      ^"MMMNNNMMMP"^</span>Docker</dt>
+          <dt><span aria-hidden="true">               _ggggg_
+              g@@@@@@@g
+             j@@@@@@@@@y
+             @P"Q@P"M@@@
+             @-gJN_@ @@@
+             3w"   "-@@@
+             @__   ~_@@@
+            _@P=Z_u&lt;^"@@g
+           _@@        N@@g_
+          _@@F        `@@@@_
+         ,@@@          3@@@@_
+        ,@Q@            %@M@@_
+        @@@F             @U@@g
+       j@E@              j_N@@
+       3@@/             g@@g@@
+      ," `Ng_          /"@@@P",
+    &gt;"     N@g         "  `   3
+   -        N@E       _        %
+    -        %_      _/        _L
+   J          %gggggg@F      ,*"
+    "**u,_    JMP""P9My    ,"
+         ""**"        "*u*f</span>Linux</dt>
+          <dd>Running all of CitySight on one server</dd>
+        </div>
+        <div data-scene>
+          <dt><span aria-hidden="true">_gggggggggggggg_         &gt;qgggggggg_
+3@@@@@@@@@@@@@@@@g_        "N@@@@@@E
+""""PMMN@@@@@@@@@@@@g_       "N@@@@E
+         `"MN@@@@@@@@@g_       M@@@E
+              "M@@@@@@@@@_      ^N@E
+,_____           "N@@@@@@@g_      NE
+3@@@@@@gg__        "N@@@@@@@g      "
+3@@@@@@@@@@@g_       "N@@@@@@g_
+3@@@@@@@@@@@@@@g_      "@@@@@@@_
+`^"""MM@@@@@@@@@@g_     `N@@@@@@_
+        ^"N@@@@@@@@y      M@@@@@@_
+           `M@@@@@@@g_     M@@@@@@_
+,g,__         M@@@@@@@_     %@@@@@@
+3@@@@@gg_      ^N@@@@@@_     N@@@@@E
+3@@@@@@@@g_      N@@@@@@_     @@@@@E
+3@@@@@@@@@@g_     N@@@@@@     J@@@@E
+3@@@@@@@@@@@@_     N@@@@@y     Q@@@E
+3@@@@@@@@@@@@@_     @@@@@@     3@@@E
+3@@@@@@@@@@@@@@     3@@@@@y     @@@E
+3@@@@@@@@@@@@@@y     @@@@@@     @@@E
+3@@@@@@@@@@@@@@@     @@@@@@     @@@E
+"NNNNNNNNNNNNNNN     NNNNNN     3NM"</span>MQTT</dt>
+          <dd>Carries the sensor readings in the greenhouse that won at AITeC</dd>
+        </div>
+        <div data-scene>
+          <dt><span aria-hidden="true">                 ,gggggg__
+          _ggg__  ^"N@@@@@gg_
+    _@N _g@@@@@@@gg_  "N@@@@@g_
+   ,@P  @@@@@@@@@@@@@g_ ^M@@@@@y
+  ,@F   ""PMMN@@@@@@@@@g_ ^N@@@@g
+  @F   _____   "9N@@@@@@@g_ "@@@@g
+ g@  _g@@@@@@@g__ `9N@@@@@@y `N@@@y
+ @F g@@@@@@@@@@@@g_  "@@@@@@g  N@@@
+q@ q@@@@@@@@@@@@@@@@y  M@@@@@g  N@@p
+3@ 3@@@@E  `"MN@@@@@@g_ "@@@@@g  Q@E
+3@ J@@@@@ggg__ "M@@@@@@_ "@@@@@g `@F
+J@  N@@@@@@@@@g_ "N@@@@@_ 7@@@@@_ "
+ @_  "N@@@@@@@@@g  N@@@@@  N@@@@@
+ Ng    `""MN@@@@@g  Q@@@@g  @@@@@_
+ `@y     __ "@@@@@y "@@@@@  Q@@@@E
+  7@_  y@@@y "@@@@@  @@@@@L 3@@@@
+   3@_ @@@@@  @@@@@L 3@@@@E J@@P
+    "@y^MNM"  @@@@@F 3@@@@E
+     `M@_    q@@@@@  @@@@@F   _g@
+       ^M@g_  "MNNF  ""MP"  _g@"
+          "Ngg___     ___gg@P"
+             ""MMNNNNNMMP"`</span>ESP32</dt>
+          <dd>Runs the pump, misting, fan and grow light in that greenhouse</dd>
+        </div>
+        <div data-scene style="--n:2">
+          <dt><span aria-hidden="true">
+
+
+
+   ___,__  ___   ___    __  __g__
+  qNMPMN@g "@g   @@@   g@F g@MPMMF
+        N@  Q@   @M@   @@ J@E
+   _gggg@@- "@y j@ @y j@"  N@@gg_
+  g@P"^"Q@-  Q@ @F 3@ @@    `"9N@g
+  @@   _@@_  "@g@  `@g@"        @@
+  M@ggg@M@b   Q@@   Q@@   3@ggg@@F
+   `""`  `     `     `      """^
+                              ______
+"q__                         *PPPM@E
+  "Ngg__                     _,g- @"
+    ^MN@@ggg_____________ggg@NP^ gP
+       ^"MN@@@@@@@@@@@@@@NM"^    "
+            `"""PPPP"""`</span>AWS</dt>
+          <dt><span aria-hidden="true"> __gggggggggggggggggggggggggggggg__
+_@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@_
+3@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@E
+3@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@E
+3@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@E
+3@@@@@@@@""""""""""""""""""N@@@@@@@E
+3@@@@@@@F                  J@@@@@@@E
+`^^^^^^^                    ^^^^^^^`
+,_______                    _______,
+3@@@@@@@L                  J@@@@@@@E
+3@@@@@@@L                  J@@@@@@@E
+3@@@@@@@L                  J@@@@@@@E
+3@@@@@@@L                  J@@@@@@@E
+"PPPPPPP                   `PPPPPPP"
+________                    ________
+3@@@@@@@L                  J@@@@@@@E
+3@@@@@@@g__________________@@@@@@@@E
+3@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@E
+3@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@E
+3@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@E
+"@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@"
+ `9MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMP^</span>OpenStack</dt>
+          <dd>Course training with badges from both</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <div id="projects">
+    <nav class="index" aria-label="Projects">
+      <h2>Projects</h2>
+      <ul>
+        <li><a href="#greenhouse"><span>2026</span><strong>Smart greenhouse</strong><span>1st place, AITeC VIII</span><img src="img/greenhouse.webp" width="1400" height="1054" loading="lazy" alt=""></a></li>
+        <li><a href="#citysight"><span>2026</span><strong>CitySight</strong><span>Traffic counting from CCTV</span><img src="img/citysight.webp" width="1440" height="900" loading="lazy" alt=""></a></li>
+        <li><a href="#wajahku"><span>2026</span><strong>WajahKu</strong><span>Skin checks from one photo</span><img src="img/wajahku.webp" width="1440" height="900" loading="lazy" alt=""></a></li>
+        <li><a href="#smartbarber"><span>2025</span><strong>SmartBarber+</strong><span>Silver Award, Malaysia</span><img src="img/cert/silver.webp" width="1100" height="1555" loading="lazy" alt=""></a></li>
+      </ul>
+    </nav>
+
+    <section class="win" id="greenhouse" data-scene aria-labelledby="p-green">
       <div class="stage">
-        <img class="cover-img" src="img/raden-intan.webp" width="1920" height="1080" loading="lazy" alt="Traffic on Jalan Raden Intan, Bandar Lampung">
-        <div class="cover-text">
+        <div class="win-photo">
+          <img class="fit" src="img/aitec.webp" width="2000" height="1492" loading="lazy" alt="Our team of four and our supervising lecturer on stage at AITeC VIII, holding the first place certificate and medal">
+        </div>
+        <div class="win-text">
+          <h3 id="p-green">1st place</h3>
+          <p>AITeC VIII 2026, the Agricultural Innovation Technology Competition. Our smart greenhouse won in Smart and Precision Farming.</p>
+        </div>
+      </div>
+    </section>
+    <section class="detail green" aria-label="Smart greenhouse details">
+      <div class="green-text">
+        <h3>Smart greenhouse</h3>
+        <p class="lead">Seven sensors watch the air, light and nutrient water of a hydroponic greenhouse. An ESP32 runs the pump, misting, fan and grow light, and a web dashboard shows the readings from anywhere.</p>
+        <p>From 19 to 29 September 2026 the prototype stored 95,082 readings.</p>
+        <h4>My part: back end and infrastructure</h4>
+        <ul>
+          <li>The server, the MQTT broker and the database that receive the sensor data.</li>
+          <li>The API, with JWT login and HTTPS.</li>
+        </ul>
+        <p class="stack">ESP32-S3, Modbus RS-485, MQTT, Node.js, InfluxDB, SQLite, Docker</p>
+      </div>
+      <figure class="green-a"><img src="img/greenhouse.webp" width="1400" height="1054" loading="lazy" alt="The greenhouse, with two rows of empty hydroponic channels"><figcaption>The pilot greenhouse</figcaption></figure>
+      <figure class="green-b"><img src="img/hmi.webp" width="1000" height="750" loading="lazy" alt="Touch screen on the panel showing air temperature 35.1, humidity 44.5 and water temperature 34.20"><figcaption>Readings on the panel's own screen</figcaption></figure>
+      <figure class="green-c"><img src="img/panel.webp" width="963" height="1280" loading="lazy" alt="Inside the control panel: relays, a power supply and coloured wiring"><figcaption>Inside the control panel</figcaption></figure>
+    </section>
+
+    <section class="city" id="citysight" data-scene aria-labelledby="p-city">
+      <div class="stage">
+        <img class="fit" src="img/road.webp" width="1600" height="1000" loading="lazy" alt="A city street at night drawn in text characters, with a box around each car, motorcycle, bus and truck">
+        <canvas data-ascii="road" aria-hidden="true"></canvas>
+        <div class="city-text">
           <h3 id="p-city">CitySight</h3>
-          <p>Counting the traffic of Bandar Lampung through its public CCTV.</p>
+          <p><span>Counting city traffic through public CCTV.</span></p>
         </div>
       </div>
     </section>
     <section class="detail detail-city" aria-label="CitySight details">
-      <figure><img src="img/citysight.webp" width="1440" height="900" loading="lazy" alt="CitySight landing page with the headline Jalan kota, terhitung"><figcaption>The CitySight landing page</figcaption></figure>
+      <figure><img src="img/citysight.webp" width="1440" height="900" loading="lazy" alt="CitySight landing page with the headline Jalan kota, terhitung"><figcaption>The CitySight landing page.</figcaption></figure>
       <div class="detail-body">
         <p class="lead">CitySight reads three city cameras with a deep learning model, counts cars, motorcycles, buses and trucks, and warns operators when a vehicle stops or a person walks on the road.</p>
-        <h4>My part: AI and backend pipeline</h4>
+        <h4>My part: AI and back-end pipeline</h4>
         <ul>
-          <li>Connected YOLO to the backend and compared configurations. In an early test against 36 reference motorcycles, detection rose from 0% to about 69%.</li>
+          <li>Connected YOLO to the back end and compared configurations. In an early test against 36 reference motorcycles, detection rose from 0% to about 69%.</li>
           <li>Built the anomaly checks, with road zones, operator confirmation and a photo for each warning.</li>
           <li>Replaced headless-browser capture with direct HLS reading through FFmpeg, which is far lighter on the CPU.</li>
         </ul>
@@ -88,10 +821,10 @@
       </div>
     </section>
 
-    <section class="face-scene" data-scene aria-labelledby="p-wajah">
+    <section class="face-scene" id="wajahku" data-scene aria-labelledby="p-wajah">
       <div class="stage">
         <h3 id="p-wajah">WajahKu</h3>
-        <svg class="face" viewBox="0 0 240 240" aria-hidden="true"><g class="face-dots-skin"><circle cx="230" cy="120" r="1.8"/><circle cx="145.7" cy="229.6" r="2.3"/><circle cx="69.6" cy="220" r="2.7"/><circle cx="20.4" cy="90.3" r="2.5"/><circle cx="155.3" cy="34.6" r="1.9"/><circle cx="92.9" cy="11.8" r="1.3"/><circle cx="81.2" cy="24.9" r="3"/><circle cx="148.1" cy="39.6" r="2.2"/><circle cx="211.7" cy="68.1" r="2.5"/><circle cx="23" cy="64.6" r="3"/><circle cx="56.8" cy="190.7" r="2.9"/><circle cx="79.7" cy="196.6" r="1.8"/><circle cx="39.7" cy="161.8" r="3.1"/><circle cx="22" cy="80.1" r="3"/><circle cx="202.2" cy="154.3" r="2.3"/><circle cx="25.7" cy="114.4" r="1.6"/><circle cx="182" cy="76.9" r="1.9"/><circle cx="62.7" cy="212.1" r="3"/><circle cx="38" cy="111.7" r="2"/><circle cx="100.7" cy="217.4" r="2"/><circle cx="71.2" cy="212.3" r="2.4"/><circle cx="131.5" cy="237.7" r="2.1"/><circle cx="186.4" cy="36.6" r="2.5"/><circle cx="23" cy="109.3" r="2.6"/><circle cx="206.8" cy="82.6" r="2.6"/><circle cx="119.3" cy="228.3" r="1.9"/><circle cx="74.8" cy="208.1" r="2.8"/><circle cx="176.5" cy="60.9" r="2.8"/><circle cx="202.9" cy="167.6" r="1.5"/><circle cx="218.8" cy="176.8" r="1.6"/><circle cx="65.4" cy="55.4" r="2.1"/><circle cx="52.8" cy="72" r="3"/><circle cx="201.7" cy="41.8" r="3"/><circle cx="208.4" cy="57.5" r="1.8"/><circle cx="206.7" cy="126.2" r="1.4"/><circle cx="221.3" cy="121.1" r="1.7"/><circle cx="114.6" cy="15.4" r="2.6"/><circle cx="128.2" cy="237.3" r="1.7"/><circle cx="43.2" cy="204" r="1.4"/><circle cx="55.4" cy="124.7" r="3"/><circle cx="48.3" cy="29.9" r="1.2"/><circle cx="187.7" cy="66.9" r="3.1"/><circle cx="25.3" cy="75.5" r="1.7"/><circle cx="134.4" cy="210.3" r="2.3"/><circle cx="220.2" cy="156.9" r="2.6"/><circle cx="98.2" cy="17.6" r="1.3"/><circle cx="204.6" cy="195.9" r="1.5"/><circle cx="78.4" cy="10.9" r="1.3"/><circle cx="200.5" cy="41.6" r="3.2"/><circle cx="221.4" cy="87.7" r="2"/><circle cx="121.2" cy="233" r="3"/><circle cx="50.8" cy="175.5" r="2"/><circle cx="195.4" cy="50" r="1.9"/><circle cx="44.2" cy="41.7" r="1.9"/><circle cx="105.3" cy="19.2" r="1.6"/><circle cx="77.8" cy="231.6" r="3.2"/><circle cx="46.8" cy="33.2" r="3"/><circle cx="151.9" cy="224.8" r="1.5"/><circle cx="20.7" cy="121.7" r="2.7"/><circle cx="211.2" cy="85.1" r="1.6"/><circle cx="42.2" cy="149.3" r="2.5"/><circle cx="21.5" cy="105.4" r="2.2"/><circle cx="124.1" cy="20.6" r="2.7"/><circle cx="208.1" cy="135.7" r="2.3"/><circle cx="150.6" cy="227.9" r="1.8"/><circle cx="129.2" cy="230.4" r="2.1"/><circle cx="214.3" cy="172.2" r="2.8"/><circle cx="214.6" cy="60" r="2.6"/><circle cx="187.6" cy="100.7" r="2.7"/><circle cx="35.8" cy="53" r="3"/><circle cx="198.3" cy="140" r="1.4"/><circle cx="179.5" cy="172" r="1.2"/><circle cx="32.6" cy="46.7" r="1.6"/><circle cx="176.4" cy="187.9" r="2.5"/><circle cx="124.1" cy="223.3" r="3.2"/><circle cx="28.9" cy="172" r="2.7"/><circle cx="44.8" cy="181.4" r="1.3"/><circle cx="133.3" cy="234.6" r="3.1"/><circle cx="183.3" cy="217.3" r="2.2"/><circle cx="181.1" cy="183.7" r="2.4"/><circle cx="156.4" cy="192" r="1.7"/><circle cx="59.9" cy="34.6" r="2.2"/><circle cx="195.7" cy="116.8" r="2"/><circle cx="94.3" cy="184.7" r="1.2"/><circle cx="54" cy="163.1" r="1.7"/><circle cx="214.2" cy="67.4" r="2.7"/><circle cx="20.2" cy="165.2" r="3.1"/><circle cx="152.3" cy="14.7" r="2.3"/><circle cx="65.8" cy="202.8" r="2.2"/><circle cx="20.4" cy="123.5" r="2.6"/><circle cx="68.3" cy="25.3" r="2.7"/><circle cx="200.8" cy="42.6" r="3.2"/><circle cx="30.4" cy="159.7" r="3.1"/><circle cx="210.8" cy="104.5" r="1.4"/><circle cx="60" cy="218.3" r="2.6"/><circle cx="111.7" cy="0.6" r="2.8"/><circle cx="143" cy="209.9" r="2.8"/><circle cx="207.2" cy="192.2" r="2.8"/><circle cx="51.2" cy="35.5" r="2.3"/><circle cx="18.2" cy="161.1" r="2.3"/><circle cx="181.7" cy="52.2" r="2.6"/><circle cx="34.5" cy="160.6" r="1.6"/><circle cx="47.1" cy="70.7" r="3"/><circle cx="159.8" cy="31.6" r="2.6"/><circle cx="176.7" cy="60.6" r="1.8"/><circle cx="176.1" cy="87.1" r="1.5"/><circle cx="64.6" cy="165.1" r="2.6"/><circle cx="186.3" cy="66.5" r="1.6"/><circle cx="218.2" cy="83.6" r="1.6"/><circle cx="195.4" cy="193.5" r="1.2"/><circle cx="158.1" cy="19.6" r="2.7"/><circle cx="182.9" cy="190.6" r="2.6"/><circle cx="215.1" cy="90.2" r="2.4"/><circle cx="137.8" cy="9.4" r="2.7"/><circle cx="56.3" cy="71.6" r="1.3"/><circle cx="55.1" cy="59.5" r="2.4"/><circle cx="119.5" cy="212.5" r="2.4"/><circle cx="46.4" cy="36" r="1.7"/><circle cx="180.9" cy="75.6" r="2.6"/><circle cx="31.3" cy="183.6" r="2.5"/><circle cx="146.3" cy="40.5" r="3"/><circle cx="12.6" cy="119.4" r="2"/><circle cx="191" cy="34.4" r="2.7"/><circle cx="210.7" cy="56" r="1.6"/><circle cx="104.6" cy="33.4" r="1.5"/><circle cx="225.1" cy="82" r="1.3"/><circle cx="197.6" cy="164" r="3.1"/><circle cx="195.8" cy="32.6" r="1.8"/><circle cx="142.6" cy="192.3" r="2.1"/><circle cx="44.8" cy="88.2" r="1.8"/><circle cx="34.8" cy="131.1" r="1.3"/><circle cx="194.3" cy="143" r="2.5"/><circle cx="15.2" cy="143.1" r="2.7"/><circle cx="16.4" cy="112.4" r="2"/><circle cx="35.9" cy="41.6" r="2.7"/><circle cx="221.2" cy="93.4" r="2.4"/><circle cx="146.9" cy="35.6" r="1.3"/><circle cx="105" cy="10.8" r="2.1"/><circle cx="30.6" cy="92.1" r="2.2"/><circle cx="174" cy="176.1" r="1.4"/><circle cx="64.4" cy="198.3" r="1.6"/><circle cx="69.2" cy="53.7" r="1.3"/><circle cx="227.7" cy="121.2" r="2.9"/><circle cx="221.7" cy="151.5" r="1.8"/><circle cx="30.4" cy="188.2" r="2.8"/><circle cx="231.5" cy="128.8" r="1.6"/><circle cx="61" cy="40" r="1.3"/><circle cx="169.2" cy="220.7" r="2.7"/><circle cx="120.6" cy="237" r="2.8"/><circle cx="80.3" cy="214.3" r="1.8"/><circle cx="117.8" cy="237.6" r="2.9"/><circle cx="77.6" cy="25.4" r="2.9"/><circle cx="165.5" cy="15.3" r="2.7"/><circle cx="221.8" cy="99.3" r="1.8"/><circle cx="98.7" cy="25" r="2.9"/><circle cx="176.1" cy="219.6" r="2.5"/><circle cx="158.7" cy="24.9" r="2.8"/><circle cx="154.4" cy="51.3" r="1.7"/><circle cx="143.4" cy="190.8" r="2.4"/><circle cx="158.5" cy="18.5" r="2.9"/><circle cx="191.1" cy="33.5" r="1.6"/><circle cx="31.4" cy="80.4" r="2"/><circle cx="17.7" cy="92.9" r="2.2"/><circle cx="47.5" cy="190.1" r="1.7"/><circle cx="89.4" cy="10.5" r="1.8"/><circle cx="117.1" cy="229.2" r="2.3"/><circle cx="212.3" cy="79.2" r="1.8"/><circle cx="39.3" cy="56.5" r="2.5"/><circle cx="46" cy="81.7" r="1.6"/><circle cx="186.9" cy="186.4" r="2.5"/><circle cx="192" cy="41.8" r="2"/><circle cx="66.3" cy="202.7" r="1.5"/><circle cx="161.4" cy="185.6" r="2.2"/><circle cx="65.2" cy="178.6" r="2.5"/><circle cx="41.2" cy="178.9" r="1.4"/><circle cx="167.4" cy="39.7" r="1.8"/><circle cx="181.1" cy="183.1" r="2.1"/><circle cx="151.4" cy="223.6" r="2.4"/><circle cx="122.6" cy="5.2" r="2.2"/><circle cx="189.3" cy="37.2" r="1.4"/><circle cx="45.3" cy="40.4" r="3"/><circle cx="22.6" cy="62.2" r="1.8"/><circle cx="191.6" cy="117.5" r="1.4"/><circle cx="81.6" cy="229.3" r="3"/><circle cx="103.5" cy="14.6" r="1.7"/><circle cx="16.4" cy="95.3" r="1.6"/><circle cx="159.1" cy="16.7" r="2.4"/><circle cx="205.5" cy="90.7" r="1.3"/><circle cx="110.7" cy="14.8" r="2.4"/><circle cx="83.2" cy="15.8" r="1.3"/><circle cx="89.7" cy="4.1" r="2.9"/><circle cx="77.4" cy="22.7" r="1.6"/><circle cx="51.8" cy="41.5" r="2.1"/><circle cx="227.4" cy="136.6" r="2.5"/><circle cx="208.7" cy="105.6" r="2.7"/><circle cx="212.4" cy="79.2" r="2.4"/><circle cx="147.7" cy="208.6" r="2.1"/><circle cx="53.6" cy="152.4" r="2.3"/><circle cx="140.8" cy="5.7" r="1.4"/><circle cx="85.1" cy="222.6" r="2"/><circle cx="83.5" cy="207.6" r="1.3"/><circle cx="55.3" cy="194.9" r="2.5"/><circle cx="21.2" cy="117.3" r="2.1"/><circle cx="41.7" cy="37.6" r="3.1"/><circle cx="15.4" cy="147.2" r="3.2"/><circle cx="64.2" cy="38.6" r="2.5"/><circle cx="203.9" cy="151.2" r="1.3"/><circle cx="162.5" cy="48.4" r="1.7"/><circle cx="77.1" cy="40.1" r="1.7"/><circle cx="186.7" cy="208.4" r="1.8"/><circle cx="45.2" cy="39.7" r="1.2"/><circle cx="169.9" cy="14.4" r="2.7"/><circle cx="192.3" cy="96.6" r="1.6"/><circle cx="228.3" cy="149" r="2.2"/><circle cx="103.7" cy="224.6" r="2.9"/><circle cx="92.1" cy="9" r="1.2"/><circle cx="196.2" cy="192.1" r="2.7"/><circle cx="195.6" cy="170.3" r="2"/><circle cx="133" cy="9.5" r="2.5"/><circle cx="180.9" cy="219.2" r="3.2"/></g><g class="face-dots-eye"><circle class="face-dots-sclera" cx="98" cy="108" r="14"/><circle class="face-dots-pupil" cx="98" cy="108" r="7"/></g><g class="face-dots-eye"><circle class="face-dots-sclera" cx="142" cy="108" r="14"/><circle class="face-dots-pupil" cx="142" cy="108" r="7"/></g><circle class="face-dots-nose" cx="120" cy="128" r="8"/><path class="face-dots-mouth" d="M106 150 Q120 160 134 150"/></svg>
+        <svg class="face" viewBox="0 0 240 240" aria-hidden="true"><g class="face-skin"></g></svg>
         <p>One photo in, seven skin conditions checked.</p>
       </div>
     </section>
@@ -112,7 +845,7 @@
       </div>
     </section>
 
-    <section class="award" data-scene aria-labelledby="p-barber">
+    <section class="award" id="smartbarber" data-scene aria-labelledby="p-barber">
       <p class="award-big" aria-hidden="true">Silver</p>
       <div class="award-body">
         <h3 id="p-barber">SmartBarber+</h3>
@@ -123,38 +856,85 @@
   </div>
 
   <section class="videos" id="videos" data-scene>
-    <svg class="sr" aria-hidden="true"><symbol id="router" viewBox="-48 -48 96 96" width="96" height="96" x="-48" y="-48" overflow="visible"><circle r="46"/><path d="M-30 -9H-8M-15 -16l8 7-8 7M30 9H8M15 2l-8 7 8 7M9 -30V-14M2 -23l7 -8 7 8M-9 30V14M-16 23l7 8 7-8"/></symbol></svg>
     <div class="stage">
       <div class="track">
         <div class="videos-head">
           <h2>Network labs, on camera</h2>
-          <p>I record my lab sessions for YouTube, from routing to network automation. Follow the cable through four of them.</p>
+          <p>I record my lab sessions for YouTube, from routing to network automation. Follow the console cable through four of them.</p>
         </div>
         <ul class="labs">
           <li class="lab" data-scene>
             <button type="button" data-video="DliVYWP30KQ" data-title="Use NETCONF to access an IOS XE device" aria-label="Play 25:49, Use NETCONF to access an IOS XE device">
-              <svg viewBox="0 0 800 450" aria-hidden="true"><g class="node" style="--s:0"><path class="body" d="M78 172h164v104H78zM54 292h212l-14 20H68z"/><text x="160" y="368">Python</text></g><path class="wire " pathLength="1" style="--s:0.1" d="M290 200H562"/><path class="wire " pathLength="1" style="--s:0.39" d="M540 184l24 16-24 16"/><text class="node" x="426" y="176" style="--s:0.2">get-config</text><path class="wire " pathLength="1" style="--s:0.4" d="M564 262H292"/><path class="wire " pathLength="1" style="--s:0.69" d="M314 246l-24 16 24 16"/><text class="node" x="426" y="310" style="--s:0.55">XML</text><g class="node" style="--s:0.1"><use href="#router" x="640" y="230"/><text x="640" y="368">IOS XE</text></g></svg>
+              <span class="diagram" aria-hidden="true">
+
+
+   +----------+               +----------+
+   |          |               |          |
+   |          |--get-config--&gt;|          |
+   |  Python  |               |  IOS XE  |
+   |          |&lt;-----XML------|          |
+   |          |               |          |
+   +----------+               +----------+
+
+
+</span>
               <span class="play">Play 25:49</span>
             </button>
             <div class="lab-text"><h3>NETCONF</h3><p>A Python script asks a router for its configuration and gets structured XML back. Nobody types at the command line.</p></div>
           </li>
           <li class="lab" data-scene>
             <button type="button" data-video="D_rCvO-q3b4" data-title="Configure a BGP route reflector" aria-label="Play 35:51, Configure a BGP route reflector">
-              <svg viewBox="0 0 800 450" aria-hidden="true"><path class="wire " pathLength="1" style="--s:0.15" d="M400 118L150 316"/><path class="wire " pathLength="1" style="--s:0.27" d="M400 118V316"/><path class="wire " pathLength="1" style="--s:0.39" d="M400 118L650 316"/><g class="node" style="--s:0"><circle class="ring" cx="400" cy="112" r="66"/><use href="#router" x="400" y="112"/><text x="560" y="98">Reflector</text></g><g class="node" style="--s:0.3"><use href="#router" x="150" y="322"/><text x="150" y="410">Client</text></g><g class="node" style="--s:0.42"><use href="#router" x="400" y="322"/><text x="400" y="410">Client</text></g><g class="node" style="--s:0.54"><use href="#router" x="650" y="322"/><text x="650" y="410">Client</text></g></svg>
+              <span class="diagram" aria-hidden="true">
+               +-------------+
+               |  Reflector  |
+               +-------------+
+                /     |     \
+               /      |      \
+              /       |       \
+             /        |        \
+    +--------+   +--------+   +--------+
+    | Client |   | Client |   | Client |
+    +--------+   +--------+   +--------+
+
+</span>
               <span class="play">Play 35:51</span>
             </button>
             <div class="lab-text"><h3>Route reflector</h3><p>Inside one network, every BGP router would normally peer with every other. A route reflector passes routes along, so each client needs only one session.</p></div>
           </li>
           <li class="lab" data-scene>
             <button type="button" data-video="xw2J8BI59Es" data-title="Implement eBGP and iBGP" aria-label="Play 38:50, Implement eBGP and iBGP">
-              <svg viewBox="0 0 800 450" aria-hidden="true"><path class="wire area" pathLength="1" style="--s:0.05" d="M48 84H452V366H48Z"/><path class="wire area" pathLength="1" style="--s:0.15" d="M560 84H752V366H560Z"/><path class="wire " pathLength="1" style="--s:0.35" d="M190 216H310"/><text class="node" x="250" y="186" style="--s:0.42">iBGP</text><path class="wire " pathLength="1" style="--s:0.55" d="M402 216H610"/><text class="node" x="506" y="186" style="--s:0.62">eBGP</text><g class="node" style="--s:0.1"><use href="#router" x="142" y="216"/><text x="142" y="308"></text></g><g class="node" style="--s:0.25"><use href="#router" x="358" y="216"/><text x="358" y="308"></text></g><g class="node" style="--s:0.4"><use href="#router" x="656" y="216"/><text x="656" y="308"></text></g><text class="node" x="250" y="338" style="--s:0.15">Network A</text><text class="node" x="656" y="338" style="--s:0.25">Network B</text></svg>
+              <span class="diagram" aria-hidden="true">
+
+  .......................    .............
+  :                     :    :           :
+  : +----+       +----+ :    :  +----+   :
+  : | R1 |-iBGP--| R2 |--eBGP---| R3 |   :
+  : +----+       +----+ :    :  +----+   :
+  :                     :    :           :
+  :      Network A      :    : Network B :
+  :.....................:    :...........:
+
+
+</span>
               <span class="play">Play 38:50</span>
             </button>
             <div class="lab-text"><h3>eBGP and iBGP</h3><p>eBGP carries routes between two separate networks. iBGP carries them across the inside of one.</p></div>
           </li>
           <li class="lab" data-scene>
             <button type="button" data-video="Pe1ECcU5P_I" data-title="Implement MP-BGP" aria-label="Play 21:02, Implement MP-BGP">
-              <svg viewBox="0 0 800 450" aria-hidden="true"><path class="wire " pathLength="1" style="--s:0.15" d="M196 196H604"/><text class="node" x="400" y="166" style="--s:0.3">IPv4</text><path class="wire " pathLength="1" style="--s:0.4" d="M604 254H196"/><text class="node" x="400" y="304" style="--s:0.55">IPv6</text><g class="node" style="--s:0"><use href="#router" x="144" y="225"/><text x="144" y="321">Router</text></g><g class="node" style="--s:0.1"><use href="#router" x="656" y="225"/><text x="656" y="321">Router</text></g></svg>
+              <span class="diagram" aria-hidden="true">
+
+
+   +----------+               +----------+
+   |          |               |          |
+   |          |=====IPv4======|          |
+   |  Router  |               |  Router  |
+   |          |=====IPv6======|          |
+   |          |               |          |
+   +----------+               +----------+
+
+
+</span>
               <span class="play">Play 21:02</span>
             </button>
             <div class="lab-text"><h3>MP-BGP</h3><p>One BGP session with two address families, so IPv4 and IPv6 routes travel side by side.</p></div>
@@ -175,7 +955,7 @@
     <article>
       <h3><a href="https://jurnal.polinela.ac.id/inductor/article/view/4814">Modelling and Evaluating an IoT Electronic Inventory System with Monte Carlo Simulation</a></h3>
       <p>An ESP32 parts rack for small repair workshops. In simulation, a workshop went from 18.65 to 23.54 vehicles served per day.</p>
-      <p class="meta">Co-author. INDUCTOR journal, 2026. In Indonesian, title translated.</p>
+      <p class="meta">Co-author. INDUCTOR journal, February 2026. In Indonesian, title translated.</p>
     </article>
     <article>
       <h3>SolarSentinel Agro System: smart pest detection with a PIR sensor and camera validation</h3>
@@ -202,41 +982,56 @@
     </ul>
   </section>
 
-  <section class="certs" aria-labelledby="certs-h">
-    <h2 id="certs-h">Certificates</h2>
-    <table>
-      <tbody>
-        <tr><th scope="row">MikroTik Certified Network Associate (MTCNA)</th><td>MikroTik</td><td>Jul 2026, valid to Jul 2029</td></tr>
-        <tr><th scope="row"><a href="https://www.credly.com/badges/917f5484-c013-4edc-ae60-1f2a9922059b">CCNA: Switching, Routing, and Wireless Essentials</a></th><td>Cisco, course badge</td><td>Jan 2026</td></tr>
-        <tr><th scope="row"><a href="https://www.credly.com/badges/cb5465e2-aad1-4178-ad11-ef6b171102f1">Red Hat OpenStack Administration I (CL110)</a></th><td>Red Hat, course badge</td><td>Apr 2026</td></tr>
-        <tr><th scope="row"><a href="https://www.credly.com/badges/c8fb8c12-982f-425b-b668-81bb90dbf271">AWS Academy Graduate, Cloud Foundations</a></th><td>AWS, training badge</td><td>Dec 2026</td></tr>
-      </tbody>
-    </table>
-    <p class="links"><a href="https://www.credly.com/users/arko-fernanda">All badges on Credly</a></p>
+  <section class="certs" id="certificates">
+    <h2>Certificates</h2>
+    <ul class="cert-main">
+      <li style="--r:.707"><button type="button" data-cert><img src="img/cert/mtcna.webp" width="1100" height="1556" loading="lazy" alt="Enlarge the MTCNA certificate"></button><h3>MikroTik Certified Network Associate</h3><p>MikroTik, July 2026. Valid for three years.</p></li>
+      <li style="--r:1.412"><button type="button" data-cert><img src="img/cert/iconik.webp" width="1100" height="779" loading="lazy" alt="Enlarge the ICONIK 2026 certificate"></button><h3>Oral presenter, ICONIK 2026</h3><p>Perpika and the Indonesian Embassy in Seoul, June 2026.</p></li>
+      <li style="--r:1.414"><button type="button" data-cert><img src="img/cert/i4f.webp" width="1100" height="778" loading="lazy" alt="Enlarge the Innovation 4Force certificate"></button><h3>Organising committee, Innovation 4Force</h3><p>Politeknik Negeri Lampung, October 2026.</p></li>
+      <li style="--r:.707"><button type="button" data-cert><img src="img/cert/silver.webp" width="1100" height="1555" loading="lazy" alt="Enlarge the Silver Award certificate"></button><h3>Silver Award, SmartBarber+</h3><p>Politeknik Metro Betong Sarawak, October 2025.</p></li>
+    </ul>
+
+    <h3 class="certs-sub">Course badges, each verified on Credly</h3>
+    <ul class="badges">
+      <li><a href="https://www.credly.com/badges/917f5484-c013-4edc-ae60-1f2a9922059b"><img src="img/cert/b-ccna.webp" width="260" height="260" loading="lazy" alt="">CCNA: Switching, Routing, and Wireless Essentials</a></li>
+      <li><a href="https://www.credly.com/badges/cb5465e2-aad1-4178-ad11-ef6b171102f1"><img src="img/cert/b-openstack.webp" width="260" height="260" loading="lazy" alt="">Red Hat OpenStack Administration I</a></li>
+      <li><a href="https://www.credly.com/badges/c8fb8c12-982f-425b-b668-81bb90dbf271"><img src="img/cert/b-aws.webp" width="260" height="260" loading="lazy" alt="">AWS Academy Cloud Foundations</a></li>
+      <li><a href="https://www.credly.com/badges/c5caa92b-4e34-41ba-9b60-5b951a283a97"><img src="img/cert/b-linux.webp" width="260" height="260" loading="lazy" alt="">Linux Essentials</a></li>
+      <li><a href="https://www.credly.com/badges/de92ef30-d7ab-47d2-b4fb-7f4cfb2e203c"><img src="img/cert/b-modern-ai.webp" width="260" height="260" loading="lazy" alt="">Introduction to Modern AI</a></li>
+      <li><a href="https://www.credly.com/badges/9701bfc9-2582-4b42-af4d-9c2a6994f11a"><img src="img/cert/b-html.webp" width="260" height="260" loading="lazy" alt="">HTML Essentials</a></li>
+      <li><a href="https://www.credly.com/badges/7972d347-1019-4f27-b40b-8bb55f66a5e3"><img src="img/cert/b-granite.webp" width="260" height="260" loading="lazy" alt="">Code Generation Using IBM Granite</a></li>
+      <li><a href="https://www.credly.com/badges/e9a0beb2-8f78-4437-9639-9eae208cf24b"><img src="img/cert/b-data.webp" width="260" height="260" loading="lazy" alt="">Getting Started with Data</a></li>
+      <li><a href="https://www.credly.com/badges/30de8735-7325-4d95-86be-debb107d3a51"><img src="img/cert/b-digital.webp" width="260" height="260" loading="lazy" alt="">Digital Awareness</a></li>
+    </ul>
+
+    <h3 class="certs-sub">Short courses at Skillpedia, 2025 and 2026</h3>
+    <ul class="cert-small">
+      <li><button type="button" data-cert><img src="img/cert/excel.webp" width="1100" height="815" loading="lazy" alt="Enlarge the Microsoft Excel certificate"></button><p>Microsoft Excel</p></li>
+      <li><button type="button" data-cert><img src="img/cert/word.webp" width="1100" height="815" loading="lazy" alt="Enlarge the basic Microsoft Word certificate"></button><p>Microsoft Word, basic</p></li>
+      <li><button type="button" data-cert><img src="img/cert/word-adv.webp" width="1100" height="815" loading="lazy" alt="Enlarge the advanced Microsoft Word certificate"></button><p>Microsoft Word, advanced</p></li>
+      <li><button type="button" data-cert><img src="img/cert/ppt.webp" width="1100" height="815" loading="lazy" alt="Enlarge the Microsoft PowerPoint certificate"></button><p>Microsoft PowerPoint</p></li>
+      <li><button type="button" data-cert><img src="img/cert/ppt-anim.webp" width="1100" height="815" loading="lazy" alt="Enlarge the PowerPoint animation certificate"></button><p>PowerPoint design and animation</p></li>
+      <li><button type="button" data-cert><img src="img/cert/marketing.webp" width="1100" height="815" loading="lazy" alt="Enlarge the digital marketing certificate"></button><p>Digital marketing</p></li>
+    </ul>
   </section>
 
-  <section class="contact" id="contact" data-scene>
-    <div class="stage">
-      <img class="cover-img" src="img/bay.webp" width="2400" height="1440" loading="lazy" alt="Bandar Lampung and its bay seen from the hills">
-      <div class="contact-text">
-        <h2>Hiring interns? Write to me.</h2>
-        <p class="links"><a class="btn" href="mailto:arkofernanda31@gmail.com">arkofernanda31@gmail.com</a></p>
-        <p class="links">
-          <a href="https://www.linkedin.com/in/arko-fernanda-wibawa-376476367/">LinkedIn</a>
-          <a href="https://github.com/Bibulbul">GitHub</a>
-          <a href="https://www.youtube.com/@arkofernanda1694">YouTube</a>
-        </p>
-      </div>
-    </div>
+  <section class="contact" id="contact">
+    <h2>Hiring interns? Write to me.</h2>
+    <p class="links"><a class="btn" href="mailto:arkofernanda31@gmail.com">arkofernanda31@gmail.com</a></p>
+    <p class="links">
+      <a href="https://www.linkedin.com/in/arko-fernanda-wibawa-376476367/">LinkedIn</a>
+      <a href="https://github.com/Bibulbul">GitHub</a>
+      <a href="https://www.youtube.com/@arkofernanda1694">YouTube</a>
+      <a href="https://www.credly.com/users/arko-fernanda">Credly</a>
+    </p>
+    <div class="desk" data-scene><canvas data-ascii="desk" aria-hidden="true"></canvas></div>
   </section>
 </main>
 
+<dialog class="viewer" aria-label="Certificate"><form method="dialog"><button>Close</button></form><img alt=""></dialog>
+
 <footer>
-  <p>Photos of Bandar Lampung from Wikimedia Commons:
-    <a href="https://commons.wikimedia.org/wiki/File:Portrait_view_of_Bandar_Lampung,_Lampung_(29_December_2019).jpg">dusk skyline</a> and
-    <a href="https://commons.wikimedia.org/wiki/File:Jalan_Raden_Intan_-_Bandar_Lampung,_LP_(1).jpg">Jalan Raden Intan</a> by Firzafp, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>;
-    <a href="https://commons.wikimedia.org/wiki/File:Bandar_Lampung.JPG">the bay</a> by 22Kartika, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.
-    All were cropped, and the skyline and bay were recoloured. The edited versions are shared under the same licences.</p>
+  <p>The mainframe room and the street are 3D scenes, drawn live in text characters by code written for this site. The street is not camera footage.</p>
 </footer>
 </body>
 </html>
