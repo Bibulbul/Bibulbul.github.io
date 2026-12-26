@@ -2,8 +2,8 @@
   ASCII scenes, drawn from scratch: no photo goes in.
   Pass 1 ray-marches a small 3D scene at two samples per character. Pass 2 prints each cell as a character with matching ink.
   room  a mainframe hall at night. Scrolling moves the camera into the terminal's screen.
-  desk  the same hall from the side.
   road  a city street from a CCTV pole. The boxes are the scene's own vehicles, projected to the page.
+  quest the backdrop of the whole page: a night journey through a world built from computers. Scrolling walks the traveller on.
 */
 const QUAD = `#version 300 es
 void main() { gl_Position = vec4(vec2(gl_VertexID & 1, gl_VertexID >> 1) * 4. - 1., 0, 1); }`;
@@ -18,7 +18,12 @@ float box(vec3 p, vec3 b) { vec3 q = abs(p) - b; return length(max(q, 0.)) + min
 float inside(vec2 p, vec2 b) { return step(abs(p.x), b.x) * step(abs(p.y), b.y); }
 vec2 pick(vec2 a, vec2 b) { return a.x < b.x ? a : b; }
 vec2 map(vec3 p);
-vec3 normal(vec3 p) { vec2 e = vec2(.004, 0); float d = map(p).x; return normalize(vec3(map(p + e.xyy).x, map(p + e.yxy).x, map(p + e.yyx).x) - d); }
+/* a loop the compiler cannot unroll: four copies of map() here would multiply the compile time */
+vec3 normal(vec3 p) {
+  vec3 n = vec3(0);
+  for (int i = min(0, int(time)); i < 4; i++) { vec3 e = vec3((((i + 3) >> 1) & 1), ((i >> 1) & 1), (i & 1)) * 2. - 1.; n += e * map(p + e * .003).x; }
+  return normalize(n);
+}
 vec2 march(vec3 o, vec3 d, int steps, float far) {
   float t = 0.;
   for (int i = 0; i < steps; i++) {
@@ -191,9 +196,215 @@ vec3 render(vec3 o, vec3 d) {
   return c * smoothstep(85., 20., ground);
 }` + TAIL;
 
+const QUEST = HEAD + `
+/* A night journey through ruins built from computers. A traveller walks as the page scrolls, towards a tree that carries signals from root to branch.
+   One place per stop, 14 units apart, in the order of STOPS in main.js:
+   0 gate, 1 stones carved with code, 2 forest of decision trees, 3 aqueduct carrying packets, 4 castle of server racks, 5 treasure,
+   6 bones of a beaten monster, 7 stone head in a detection box, 8 swords, 9 camp */
+const int kinds[12] = int[12](0, 1, 2, 3, 4, 5, 6, 7, 3, 1, 8, 9);
+int stop(float z) { return int(clamp(round(-z / 14.), 0., 11.)); }
+float hill(vec2 p) { return (1. - exp(-p.x * p.x * .02)) * (1.3 + .7 * sin(p.x * .5 + p.y * .23) + .6 * sin(p.y * .41 - p.x * .27 + 1.7)) + .07 * sin(p.x * 2.1) * sin(p.y * 1.7); }
+float path(float z) { return 2.1 * sin(z * .2244); }
+vec2 turn(vec2 p, float a) { return mat2(cos(a), sin(a), -sin(a), cos(a)) * p; }
+float rod(vec3 p, vec3 a, vec3 b, float r) { p -= a; b -= a; return length(p - b * clamp(dot(p, b) / dot(b, b), 0., 1.)) - r; }
+float can(vec3 p, float r, float h) { vec2 q = vec2(length(p.xz) - r, abs(p.y) - h); return min(max(q.x, q.y), 0.) + length(max(q, 0.)); }
+/* an opening with a pointed arch: half as wide as w, straight up to h */
+float arch(vec2 p, float w, float h) { p.x = abs(p.x); return p.y < h ? p.x - w : length(p - vec2(-w * .6, h)) - w * 1.6; }
+vec3 hero() { float z = eye.z - 6.6; return vec3(path(z), hill(vec2(path(z), z)), z); }
+vec3 stone(vec3 p) { float c = clamp(round(p.x / 2.1), -3., 3.); p.x -= c * 2.1; p.z += abs(c) * .5; p.xz = turn(p.xz, c * .16); p.xy = turn(p.xy, (hash(vec2(c, 4.)) - .5) * .25); return p; }
+/* { 0 1 < / > as 5 by 7 dots, one row per 5 bits, top row first */
+const ivec2 glyphs[6] = ivec2[6](ivec2(102536, 4227), ivec2(476789, 26158), ivec2(143492, 4238), ivec2(69904, 8322), ivec2(34884, 8464), ivec2(266305, 2184));
+float glyph(vec2 g, int i) {
+  ivec2 c = ivec2(floor(g)); if (c.x < 0 || c.x > 4 || c.y < 0 || c.y > 6) return 0.;
+  int bits = c.y > 2 ? glyphs[i].x >> ((c.y - 3) * 5) : glyphs[i].y >> (c.y * 5);
+  return float((bits >> (4 - c.x)) & 1);
+}
+vec2 plot(vec3 p) { return clamp(round(p.xz / 2.6), vec2(-4, -2), vec2(4, 1)); }
+vec3 trunk(vec3 p, vec2 c) { p.xz -= c * 2.6 + (vec2(hash(c), hash(c + 5.)) - .5) * 1.1; p.x += .15 * sin(p.y * 1.3 + c.y); p.xz = turn(p.xz, (hash(c) - .5) * 1.6); return p; }
+vec3 skull(vec3 p) { p -= vec3(-4.3, .95, 2.2); p.xz = turn(p.xz, .45); return p; }
+vec2 map(vec3 w) {
+  int s = stop(w.z), k = kinds[s];
+  vec3 p = w; p.z += float(s) * 14.;
+  vec2 d = vec2((w.y - hill(w.xz)) * .7, 1.);
+  /* the traveller: a cloak, a helmet, a sword across the back, a lantern on a staff */
+  vec3 h = w - hero(); float near_ = length(h - vec3(0, 1., 0)) - 1.5;
+  if (near_ > .5) d = pick(d, vec2(near_, 0.));
+  else {
+    float step_ = sin(eye.z * 2.4) * .28, y = clamp((h.y - .35) / 1.2, 0., 1.);
+    h.y -= abs(step_) * .12;
+    float cloak = max((length(h.xz * vec2(1., 1.35) + vec2(.05 * sin(h.y * 4. + time * 2.) * (1. - y), 0)) - mix(.46, .17, y)) * .7, max(h.y - 1.55, .35 - h.y));
+    d = pick(d, vec2(cloak, 2.));
+    d = pick(d, vec2(min(rod(h, vec3(-.13, .5, 0), vec3(-.13, .06, step_), .09), rod(h, vec3(.13, .5, 0), vec3(.13, .06, -step_), .09)), 2.));
+    d = pick(d, vec2(min(length(h - vec3(0, 1.72, 0)) - .19, box(h - vec3(0, 1.93, .02), vec3(.02, .1, .17))), 3.));
+    d = pick(d, vec2(min(rod(h, vec3(-.42, .62, .36), vec3(.36, 1.75, .27), .035), rod(h, vec3(.08, 1.62, .27), vec3(.34, 1.42, .27), .035)), 3.));
+    d = pick(d, vec2(rod(h, vec3(.62, .05, -.1), vec3(.56, 2.1, -.1), .03), 2.));
+    d = pick(d, vec2(length(h - vec3(.7, 1.86, -.1)) - .13, 4.));
+  }
+  vec2 b = vec2(1e3, 0.);
+  if (k == 0) {
+    float top = 5.1 - .9 * step(1.1, p.x) - .7 * step(2.9, abs(p.x)) + .2 * sin(p.x * 9.);
+    b = vec2(max(box(p - vec3(0, 2.6, 0), vec3(3.9, 2.6, .5)), max(p.y - top, -arch(p.xy, 1.75, 2.2))) * .8, 5.);
+    b = pick(b, vec2(min(box(vec3(abs(p.x) - 3.1, p.y - 1., p.z - 1.), vec3(.45, 1., .5)), can(p - vec3(-5.4, .4, 1.4), .5, .4)), 5.));
+  } else if (k == 1) {
+    float c = clamp(round(p.x / 2.1), -3., 3.); vec3 q = stone(p);
+    b = c == 0. ? vec2(1.1, 0.) : vec2(box(q - vec3(0, 1.4, 0), vec3(.74, 1.7 + .5 * hash(vec2(c, 1.)), .24)) * .85, 6.);
+  } else if (k == 2) {
+    vec2 c = plot(p); vec3 q = trunk(p, c);
+    if (abs(c.x) < .5) b = vec2(1.2, 0.);
+    else {
+      vec3 a = vec3(abs(q.x), q.yz); vec2 u = vec2(a.x - 1.15, a.y - 3.7), v = vec2(a.x - .85, a.y - 5.);
+      float wood = min(max(length(q.xz) - .2 + q.y * .03, q.y - 5.6), min(rod(a, vec3(0, 2.2, 0), vec3(1.15, 3.7, 0), .08), min(rod(a, vec3(0, 3.6, 0), vec3(.85, 5., 0), .07), min(rod(a, vec3(1.15, 3.7, 0), vec3(1.75, 4.6, 0), .05), rod(a, vec3(1.15, 3.7, 0), vec3(1.2, 4.7, 0), .05)))));
+      float fork = min(min(length(q - vec3(0, 2.2, 0)), length(q - vec3(0, 3.6, 0))) - .26, min(length(vec3(u, q.z)), length(vec3(v, q.z))) - .22);
+      b = vec2(min(wood, fork) * .7, 14.);
+    }
+  } else if (k == 3) {
+    float x = p.x - round(p.x / 4.2) * 4.2, u = p.x - round(p.x / 2.1) * 2.1;
+    b = vec2(max(box(p - vec3(0, 3.1, 0), vec3(14., 3.1 - .5 * step(5.2, p.x), .65)), max(-arch(vec2(x, p.y), 1.6, 1.7), -arch(vec2(u, p.y - 4.4), .65, .5))) * .8, 5.);
+    float m = p.x - time * 1.5; b = pick(b, vec2(box(vec3(m - round(m / 3.2) * 3.2, p.y - 6.5 + 1. * step(5.2, p.x), p.z), vec3(.55, .24, .3)) * .8, 4.));
+  } else if (k == 4) {
+    vec3 q = vec3(abs(p.x), p.y, p.z);
+    float wall = max(box(q - vec3(0, 1.7, 0), vec3(6., 1.7 + .3 * step(.5, fract(p.x * .9)), .5)), -arch(p.xy, 1.3, 1.5));
+    float a = box(q - vec3(2.5, 2.7, .1), vec3(.85, 2.7, .8)), t = box(q - vec3(6., 2.2, 0), vec3(1., 2.2, .9));
+    float r1 = max(max(q.x - 2.5, 2.5 - q.x) * .8 + max(abs(q.z - .1) * .8, 0.) * .6 + (q.y - 7.) * .55, 5.4 - q.y), r2 = max(abs(q.x - 6.) * .8 + abs(q.z) * .48 + (q.y - 6.2) * .55, 4.4 - q.y);
+    b = pick(vec2(wall * .8, 5.), pick(vec2(min(a, t), 8.), vec2(min(r1, r2) * .7, 7.)));
+  } else if (k == 5) {
+    vec3 q = p - vec3(2.7, 0, 1.2); q.xz = turn(q.xz, -.35);
+    b = pick(vec2(box(q - vec3(0, .5, 0), vec3(1.1, .5, .7)), 9.), vec2(max(length(vec2(q.y - 1.2, q.z + .55)) - .75, max(abs(q.x) - 1.1, abs(length(vec2(q.y - 1.2, q.z + .55)) - .7) - .07)), 9.));
+    b = pick(b, vec2(box(q - vec3(0, 1.02, 0), vec3(.98, .1 + .07 * sin(q.x * 9.) * sin(q.z * 8.), .58)) * .8, 4.));
+    float c = clamp(round(p.x / 3.1), -3., 3.); vec3 e = p - vec3(c * 3.1, 0, -1.6);
+    if (abs(c) > .5) b = pick(b, vec2(min(can(e - vec3(0, 1.4, 0), .4, 1.2 + 1.5 * hash(vec2(c, 2.))), box(e - vec3(0, .15, 0), vec3(.62, .15, .62))), 5.));
+  } else if (k == 6) {
+    float c = clamp(round(p.z / 1.15), -4., 3.), r = 2.75 - .035 * (c + .5) * (c + .5) * 2.; vec2 q = p.xy - vec2(0, 1.5);
+    float rib = max(length(vec2(length(q * vec2(1., .92)) - r, p.z - c * 1.15 - .12 * abs(q.x))) - .13, (hash(vec2(c, 7.)) > .75 ? .9 : -.6) - q.y + abs(q.x) * .1);
+    float spine = length(vec3(q.x, q.y - r - .1, p.z - clamp(round(p.z / .55), -9., 8.) * .55)) - .26;
+    vec3 e = skull(p); vec3 g = vec3(abs(e.x), e.yz);
+    float sk = min(length(e * vec3(1., 1.1, .85)) - .85, box(e - vec3(0, -.25, .95), vec3(.42 - .1 * e.z, .28, .7)) - .08);
+    sk = max(sk, -(length(g - vec3(.42, .18, .72)) - .3));
+    b = vec2(min(min(rib, spine) * .75, min(sk * .8, min(rod(g, vec3(.5, .5, -.3), vec3(1.25, 1.2, -.9), .13), rod(g, vec3(1.25, 1.2, -.9), vec3(1.1, 2., -.6), .08)))), 10.);
+  } else if (k == 7) {
+    vec3 q = p - vec3(3.7, 2., -.8); q.xz = turn(q.xz, -.42); q.xy = turn(q.xy, .14); vec3 g = vec3(abs(q.x), q.yz);
+    float f = length(q * vec3(1., .74, .95)) - 1.9;
+    f = max(f, -(length((g - vec3(.72, .35, 1.75)) * vec3(.8, 1.3, 1.)) - .5));
+    f = min(f, min(box(g - vec3(.55, .98, 1.62), vec3(.62, .13, .25)) - .05, rod(q, vec3(0, .85, 1.75), vec3(0, -.35, 2.05), .2)));
+    f = max(f, -box(q - vec3(0, -1.05, 1.75), vec3(.6, .06, .4)));
+    b = vec2(max(f, -(p.y + .4)) * .7, 11.);
+    vec2 e = abs(p.xy - vec2(3.55, 2.65)) - vec2(2.15, 2.2); float edge = max(e.x, e.y);
+    b = pick(b, vec2(max(max(edge, -edge - .15), abs(p.z - 1.6) - .06) * .9, 4.));
+  } else if (k == 8) {
+    vec2 c = clamp(round(p.xz / 1.9), vec2(-5, -2), vec2(5, 2)); vec3 q = p; q.xz -= c * 1.9 + (vec2(hash(c + 2.), hash(c + 8.)) - .5) * .8;
+    if (abs(c.x) < .5) b = vec2(.8, 0.);
+    else {
+      q.y -= hill(w.xz); q.xz = turn(q.xz, (hash(c) - .5) * 1.4); q.xy = turn(q.xy, (hash(c + 3.) - .5) * .5);
+      float l = 1.3 + .6 * hash(c + 1.);
+      b = vec2(min(box(q - vec3(0, l * .5, 0), vec3(.1, l * .5, .03)), min(box(q - vec3(0, l, 0), vec3(.38, .05, .06)), min(rod(q, vec3(0, l, 0), vec3(0, l + .42, 0), .045), length(q - vec3(0, l + .48, 0)) - .08))) * .7, 12.);
+    }
+  } else {
+    vec3 q = p - vec3(0, .12, 0); vec3 e = vec3(abs(q.x), q.y, abs(q.z));
+    b = vec2(min(rod(q, vec3(-.7, 0, -.3), vec3(.7, .12, .3), .1), min(rod(q, vec3(-.6, .1, .4), vec3(.6, 0, -.4), .1), length(vec2(length(q.xz) - 1.05, q.y)) - .14)), 5.);
+    b = pick(b, vec2(rod(q, vec3(-2.6, .15, .6), vec3(-1.5, .2, 1.7), .3), 7.));
+  }
+  d = pick(d, b);
+  return vec2(min(d.x, max(7. - abs(p.z), 0.) + .15), d.y);
+}
+float bricks(vec2 g) { float row = floor(g.y); vec2 f = abs(fract(vec2(g.x + .5 * mod(row, 2.), g.y)) - .5); return (1. - .75 * step(.43, max(f.x - .02, f.y - .03))) * (.6 + .55 * hash(vec2(floor(g.x + .5 * mod(row, 2.)), row))); }
+vec3 shade(vec3 w, vec3 n, float part, float far) {
+  int s = stop(w.z);
+  vec3 p = w; p.z += float(s) * 14.;
+  if (part > 3.5 && part < 4.5) return amber;
+  vec3 h = hero() + vec3(.7, 1.86, -.1), to = h - w;
+  float moon = max(dot(n, normalize(vec3(-.55, .6, .6))), 0.), lantern = max(dot(n, normalize(to)), 0.) * 1.5 / (1. + dot(to, to) * .3);
+  float camp = s == 11 ? 2.2 / (1. + dot(p - vec3(0, .7, 0), p - vec3(0, .7, 0)) * .35) * (.85 + .15 * sin(time * 9.)) : 0.;
+  vec3 light = cool * (.1 + .75 * moon) + amber * (lantern + camp * (.4 + .6 * max(dot(n, normalize(vec3(0, .7, 0) - p)), 0.)));
+  if (part < 1.5) {
+    /* grass in the wind beside a worn road */
+    float road = smoothstep(1., .6, abs(w.x - path(w.z)) + .25 * sin(w.z * 3.)), blade = step(.72, hash(floor(vec2(w.x * 5. + .4 * sin(time * 1.2 + w.z), w.z * 3.))));
+    vec2 g = vec2(w.x * 1.6, w.z * 1.3);
+    return light * mix(.13 + .5 * blade, .5 * bricks(g), road);
+  }
+  if (part < 2.5) return light * .75 + cool * .08;
+  if (part < 3.5) return light * 1.3 + cool * .15;
+  if (part < 5.5) return light * bricks((abs(n.x) > .6 ? w.zy : abs(n.y) > .6 ? w.xz : w.xy) * vec2(1.25, 2.1));
+  if (part < 6.5) {
+    /* one symbol of code per stone, lit from inside */
+    vec3 q = stone(p); float c = clamp(round(p.x / 2.1), -3., 3.);
+    float dot_ = glyph(vec2(q.x / .19 + 2.5, (q.y - .75) / .27), int(c < 0. ? c + 3. : c + 2.)) * step(.5, n.z);
+    return mix(light * .5, amber * (.8 + .2 * sin(time * 1.5 + c)), dot_);
+  }
+  if (part < 7.5) return light * (.65 + .35 * step(.5, fract(w.y * 2.6 + w.x)));
+  if (part < 8.5) {
+    /* server units with status lamps */
+    vec3 q = vec3(abs(p.x), p.yz); float mid = q.x < 4.2 ? 2.5 : 6., side = (q.x - mid) * sign(p.x), row = floor(p.y / .36), f = fract(p.y / .36);
+    if (n.z < .5) return light * (.4 + .6 * step(.2, f));
+    float frame = step(mid < 3. ? .74 : .88, abs(side)), led = floor((side - .1) / .17);
+    float on = step(.4, hash(vec2(led, row) + floor(time * 2.2 * (.4 + hash(vec2(row, led))) + hash(vec2(led + mid, row)) * 9.) * .37));
+    vec3 lamp = mix(amber, cool, step(.75, hash(vec2(led, row + mid)))) * inside(vec2(fract((side - .1) / .17) - .5, f - .6), vec2(.36, .24)) * step(.1, side) * (.15 + .85 * on);
+    return max(light * (frame > .5 ? 1. : .2 + .4 * step(.2, f) * step(side, .05)), lamp * (1. - frame));
+  }
+  if (part < 9.5) return light * .9 + amber * .22 * step(.7, n.y);
+  if (part < 10.5) return (light * 1.25 + cool * .1);
+  /* the detector scans the head from top to bottom */
+  if (part < 11.5) return light * (.75 + .25 * step(.2, fract(w.y * 1.7))) + amber * .8 * step(abs(p.y - 4.6 + 4.4 * fract(time * .22)), .09);
+  if (part < 12.5) return light * 1.5 + cool * .1;
+  /* decision trees: in every second one the current answer glows from the root to a leaf */
+  vec2 c = plot(p); vec3 q = trunk(p, c); float ask = floor(time * .45 + hash(c) * 5.), go = hash(c + ask) > .5 ? 1. : -1.;
+  bool low = hash(c + ask + 3.) > .5, on = hash(c + 11.) > .5 && (abs(q.x) < .24 ? abs(q.x) < .08 && q.y < (low ? 2.4 : 3.8) : q.x * go > 0. && (low ? q.y < 2.4 + 1.3 * abs(q.x) : q.y > 2.7 + 1.3 * abs(q.x)));
+  float fork = min(min(length(q.xy - vec2(0, 2.2)), length(q.xy - vec2(0, 3.6))), min(length(vec2(abs(q.x) - 1.15, q.y - 3.7)), length(vec2(abs(q.x) - .85, q.y - 5.))));
+  return on ? amber * (fork < .3 ? 1. : .75) : light * (fork < .3 ? 1.5 : .8);
+}
+/* the great tree, seen from the whole journey: forks folded onto themselves, a node of light at each one */
+vec3 giant(vec2 p, float px) {
+  vec2 q = p; q.x += 1.6 * sin(p.y * .13) + .8 * sin(p.y * .31 + 1.);
+  if (q.y < -6.) return vec3(0);
+  float len = 24., wide = 3., glow = 0., leaf = 1e3, pulse = 0.;
+  if (q.y < 16. && abs(q.x) < 3. + 9. * exp(-max(q.y, 0.) * .22)) return mix(amber * (.38 + .3 * step(.45, fract(q.x * .55 + .3 * sin(q.y * .4)))), vec3(1., .88, .62), step(fract(q.y / 48. - time * .3 + .2 * hash(vec2(floor(q.x * .55), 1.))), .07));
+  for (int i = 0; i < 7; i++) {
+    float t = clamp(q.y / len, 0., 1.), d = length(q - vec2(0, t * len)) - max(wide * (1. - .3 * t), px * .6);
+    if (d < 0.) { glow = max(glow, .62 - .04 * float(i)); if (fract((float(i) + t) * .5 - time * .3) < .13) pulse = 1.; }
+    if (i > 0 && i < 5 && length(q) < max(wide * 1.7, px * 1.1)) glow = 1.;
+    if (i > 2) leaf = min(leaf, d);
+    q.y -= len; q.x = abs(q.x); q = turn(q, .56 - .035 * float(i)); len *= .72; wide *= .6;
+  }
+  vec2 c = floor(p / max(px * 1.4, .5));
+  float spark = step(.45 + leaf * .09, hash(c)) * step(leaf, 5.) * (.35 + .35 * sin(time * 1.6 + hash(c + 2.) * 6.28));
+  return pulse > 0. ? vec3(1., .88, .62) : amber * max(glow, spark);
+}
+vec3 sky(vec3 o, vec3 d) {
+  float t = (-184. - o.z) / d.z;
+  vec3 c = vec3(0);
+  if (t > 0.) {
+    vec2 p = (o + d * t).xy; p.x += .5 * (o.z + 144.5) * min(1., aspect * .5);
+    c = giant(p, t * .0042);
+    if (c.r > 0.) return c;
+  }
+  vec2 a = vec2(atan(d.x, -d.z), d.y);
+  float ridge = .05 + .035 * sin(a.x * 7.) + .025 * sin(a.x * 17. + 2.) + .012 * sin(a.x * 41.);
+  if (a.y < ridge) return cool * (.12 + .2 * smoothstep(.02, .0, ridge - a.y));
+  vec2 g = floor(a * 70.);
+  return cool * .7 * step(.994, hash(g)) * (.6 + .4 * sin(time * 2. + hash(g + 1.) * 6.28));
+}
+vec3 render(vec3 o, vec3 d) {
+  vec2 h = march(o, d, 110, 46.);
+  vec3 c = sky(o, d); float at = 1e4;
+  if (h.x > 0.) { vec3 p = o + d * h.x; at = h.x; float fog = smoothstep(16., 46., at); c = mix(shade(p, normal(p), h.y, at), cool * .1, fog); }
+  /* the fire at the last camp */
+  float t = (-154. - o.z) / d.z;
+  if (t > 0. && t < at) {
+    vec2 q = (o + d * t).xy - vec2(0, .15); float y = q.y / 1.7, wob = .16 * sin(q.y * 5. - time * 8.) * y;
+    if (y > 0. && y < 1. && abs(q.x + wob) < .5 * sqrt(1. - y) * (.35 + y * 1.3) * (1. - y * .4)) c = amber * (.6 + .4 * hash(floor(vec2(q.x * 9., q.y * 7. - time * 9.))));
+  }
+  /* embers from the tree drift past */
+  for (float i = 1.; i < 4.; i++) {
+    vec2 a = vec2(d.x / -d.z, d.y / -d.z) * (5. + i * 3.) + vec2(sin(time * .4 + i) * .4 + time * .12, time * .3 + i * 7.), g = floor(a);
+    if (length(fract(a) - .2 - .6 * vec2(hash(g + i), hash(g + i + 4.))) < .035 + .012 * i && hash(g + i * 3.) > .8 && at > 5.) c = amber * .85;
+  }
+  float m = max(c.r, max(c.g, c.b));
+  c *= 1.3 * smoothstep(.04, .12, m);
+  return c / max(1., m * 1.3);
+}` + TAIL;
+
 const PRINT = `#version 300 es
 precision highp float;
-uniform vec2 cell, grid; uniform sampler2D scene, glyphs, ramp;
+uniform vec2 cell, grid; uniform sampler2D scene, glyphs, ramp, veil;
 out vec4 color;
 void main() {
   vec2 q = gl_FragCoord.xy / cell, c = floor(q), f = fract(q);
@@ -201,7 +412,7 @@ void main() {
   float light = max(v.r, max(v.g, v.b));
   float i = floor(texture(ramp, vec2(pow(light, .75), .5)).r * 255. + .5);
   float a = textureLod(glyphs, vec2((i + clamp(f.x, .04, .96)) / 95., 1. - f.y), max(0., log2(28. / cell.x))).r;
-  color = vec4(vec3(.039, .043, .047) + v * .1 + v / max(light, .02) * (.3 + .85 * light) * a * step(.012, light), 1.);
+  color = vec4(vec3(.039, .043, .047) + v * .1 + v / max(light, .02) * (.3 + .85 * light) * a * step(.012, light) * texture(veil, (c + .5) / grid).r, 1.);
 }`;
 
 /* Every printable character in one strip, and a dark-to-light order measured from how much ink each one has */
@@ -233,7 +444,7 @@ const traffic = t => LANES.flatMap(([x, way, speed, types], lane) => types.map((
   return [x, z, type, -way];
 }));
 
-function asciiScene(canvas) {
+async function asciiScene(canvas) {
   const gl = canvas.getContext('webgl2', { antialias: false });
   if (!gl) return null;
   const kind = canvas.dataset.ascii;
@@ -246,11 +457,13 @@ function asciiScene(canvas) {
       gl.attachShader(p, s);
     }
     gl.linkProgram(p);
-    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) return null;
     return { p, u: name => gl.getUniformLocation(p, name) };
   }
-  const scene = program(kind === 'road' ? ROAD : ROOM), print = program(PRINT);
-  if (!scene || !print) return null;
+  const scene = program({ room: ROOM, road: ROAD, quest: QUEST }[kind]), print = program(PRINT);
+  /* the graphics driver compiles in the background; asking for the result early would freeze the page */
+  const parallel = gl.getExtension('KHR_parallel_shader_compile');
+  while (parallel && ![scene, print].every(({ p }) => gl.getProgramParameter(p, parallel.COMPLETION_STATUS_KHR))) await new Promise(done => setTimeout(done, 40));
+  if (![scene, print].every(({ p }) => gl.getProgramParameter(p, gl.LINK_STATUS))) return null;
 
   gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
   function texture(unit, filter, upload) {
@@ -266,16 +479,18 @@ function asciiScene(canvas) {
   const { strip, ramp } = glyphSheet();
   texture(1, gl.LINEAR_MIPMAP_LINEAR, () => { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, strip); gl.generateMipmap(gl.TEXTURE_2D); });
   texture(2, gl.NEAREST, () => gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, ramp.length, 1, 0, gl.RED, gl.UNSIGNED_BYTE, ramp));
+  /* how strongly each cell prints; the backdrop turns it down behind the text */
+  texture(3, gl.LINEAR, () => gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, 1, 1, 0, gl.RED, gl.UNSIGNED_BYTE, new Uint8Array([255])));
   const small = texture(0, gl.LINEAR), buffer = gl.createFramebuffer();
   gl.useProgram(print.p);
-  ['scene', 'glyphs', 'ramp'].forEach((name, i) => gl.uniform1i(print.u(name), i));
+  ['scene', 'glyphs', 'ramp', 'veil'].forEach((name, i) => gl.uniform1i(print.u(name), i));
 
   let w, h, cell, cols, rows;
   function resize() {
     w = canvas.clientWidth; h = canvas.clientHeight;
     const dpr = Math.min(devicePixelRatio, 2);
     canvas.width = w * dpr; canvas.height = h * dpr;
-    const cw = Math.round(Math.min(8, Math.max(3.5, w / 250)) * dpr);
+    const cw = Math.round((canvas.matches('.backdrop') ? Math.min(9, Math.max(5, w / 200)) : Math.min(8, Math.max(3.5, w / 250))) * dpr);
     cell = [cw, Math.round(cw * 1.6)];
     cols = Math.ceil(canvas.width / cell[0]); rows = Math.ceil(canvas.height / cell[1]);
     gl.activeTexture(gl.TEXTURE0);
@@ -296,13 +511,22 @@ function asciiScene(canvas) {
   function camera(p, [mx, my]) {
     const tall = w < h;
     if (kind === 'road') return { eye: [-2.4, 7.4, 13], look: [-.4, tall ? 2.4 : 3.6, -10], zoom: tall ? 1.25 : 1.5, near: 0 };
-    if (kind === 'desk') return { eye: [4.1 + mx * .3, 1.9, 4.9], look: [tall ? .2 : -1.4, tall ? 1.9 : 1.65, -.6], zoom: tall ? 1.5 : 1.9, near: 0 };
+    if (kind === 'quest') {
+      const stop = Math.floor(p), k = ease(p - stop), z = -14 * (stop + k * .6 + (p - stop) * .4), x = (stop % 2 ? 1 : -1) * (1 - 2 * k);
+      return { eye: [x * .8 + mx * .3, 2.7 + my * .2, z + 9.5], look: [x * .2, 3.1, z], zoom: tall ? 1.35 : 1.75, near: 0 };
+    }
     const k = ease(Math.min(1, p / .72));
     return {
       eye: mix([mx * .5, 1.7 + my * .2, tall ? 7.6 : 5.7], [0, 1.6, .72], k),
       look: mix([0, tall ? 1.9 : 1.95, 0], [0, 1.6, 0], ease(Math.min(1, p / .45))),
       zoom: tall ? 2 : 1.9, near: ease(Math.min(1, Math.max(0, (p - .5) / .2))),
     };
+  }
+
+  function veil(cells) {
+    gl.activeTexture(gl.TEXTURE3);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, cols, rows, 0, gl.RED, gl.UNSIGNED_BYTE, cells);
+    gl.activeTexture(gl.TEXTURE0);
   }
 
   function draw(p, time, pointer = [0, 0]) {
@@ -354,5 +578,5 @@ function asciiScene(canvas) {
       t.dataset.label = x1 - x0 > 44 ? name : '';
     });
   }
-  return { canvas, draw, resize, still: kind === 'road' ? 1 : 0 };
+  return { canvas, draw, resize, veil, size: () => ({ cols, rows, cw: w * cell[0] / canvas.width, ch: h * cell[1] / canvas.height }), still: kind === 'road' ? 1 : 0 };
 }

@@ -3,6 +3,7 @@
   Reading this as: a portfolio for internship recruiters, in a retro computing language. Dials: ENERGY 3, RHYTHM 3, MOTION 3.
   Amber #ffa93d: the phosphor of old terminals. It marks what the machine says: the screen, detection boxes, the cable, the face.
   Bodoni Moda: IBM set its mainframe-era advertising in Bodoni. Martian Mono: shares its cells with the scenes. Archivo: running text.
+  Backdrop: the opening walks into a screen, and inside it is an old adventure game built from computers. It prints dark, and darker still behind text.
   Motion: main.js sets --p (0 to 1) on each [data-scene]; ascii.js draws the scenes. A button in the top bar pauses them.
 */
 :root {
@@ -55,6 +56,7 @@ h4 { font-size: 1.0625rem; font-weight: 700; margin-bottom: 12px; }
 .fit, canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 canvas { visibility: hidden; }
 canvas.on { visibility: visible; }
+.backdrop { position: fixed; z-index: -1; height: 100lvh; }
 
 /* Hero: scrolling walks up to the terminal and into its screen */
 .hero { --p: 0; }
@@ -219,8 +221,9 @@ canvas.on { visibility: visible; }
 /* Contact */
 .contact { padding: 16vh var(--gutter) 0; }
 .contact h2 { font-size: clamp(3.25rem, 11vw, 11rem); line-height: .92; max-width: 10ch; margin-bottom: 7vh; }
-.desk { position: relative; height: 78vh; margin: 0 calc(var(--gutter) * -1); }
-:root:not(.ascii) .desk { display: none; }
+/* Open space at the end, where the traveller reaches the camp under the tree */
+.camp { height: 78vh; }
+:root:not(.ascii) .camp { display: none; }
 .contact .btn { margin-bottom: 16px; }
 footer { padding: 40px var(--gutter) 56px; font-size: .875rem; color: var(--mist); }
 footer p { max-width: 90ch; }
@@ -235,7 +238,7 @@ footer p { max-width: 90ch; }
   .motion .videos { height: 480vh; padding: 0; }
   .motion .videos .stage { position: sticky; top: 0; height: 100vh; height: 100svh; }
   .motion .track { --frame: min(52vw, 78vh); position: relative; display: flex; align-items: center; gap: 7vw; width: max-content; height: 100%; padding: var(--bar) 12vw 0 var(--gutter); transform: translateX(calc(var(--p) * (100vw - 100%))); will-change: transform; }
-  .motion .videos-head { width: 42vw; background: var(--ink); position: relative; }
+  .motion .videos-head { width: 42vw; }
   .motion .labs { display: flex; gap: 7vw; margin: 0; }
   .motion .lab { position: relative; width: var(--frame); }
   .motion .lab-text { min-height: 9em; }
@@ -283,7 +286,7 @@ footer p { max-width: 90ch; }
   .index strong { grid-column: 1 / -1; grid-row: 1; }
   .index img { display: none; }
   .win-photo { transform: none; }
-  .desk { height: 60vh; }
+  .camp { height: 60vh; }
   .labs { grid-template-columns: 1fr; }
   .cert-main li { flex: none; width: calc(max(var(--r), 1.1) / 1.414 * 100%); }
   .badges { grid-template-columns: repeat(3, 1fr); gap: 28px 16px; }

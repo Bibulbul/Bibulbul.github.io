@@ -61,12 +61,40 @@ for (let y = -110; y <= 110; y += 10) for (let x = -88; x <= 88; x += 8) {
   skin.append(t);
 }
 
+/* Backdrop: the journey passes one place per section, in the order of kinds[] in ascii.js */
+const STOPS = ['.about', ...[1, 2, 3, 4].map(n => `.skill-group:nth-of-type(${n})`), '.index', '.green', '.detail-wajah', '.videos', '.papers', '.certs', '.contact'].map(s => document.querySelector(s));
+const covers = document.querySelectorAll('.hero, .city');
+const texts = [...document.querySelectorAll('main :is(h2, h3, h4, p, dt, dd, li, figcaption, li > a), .index a > *, .face, footer p')]
+  .filter(e => !e.closest('.hero, .city') && !(e.matches('li') && e.querySelector('h3, p, a, button')))
+  .map(e => { const r = document.createRange(); r.selectNodeContents(e); return r; });
+const VEIL = [150, 76, 24];
+function drawBackdrop() {
+  for (const c of covers) { const r = c.getBoundingClientRect(); if (r.top <= 0 && r.bottom >= innerHeight) return; }
+  /* halfway down the screen decides where the camera is between two stops */
+  const at = STOPS.map(s => { const r = s.getBoundingClientRect(); return r.top + r.height / 2 - innerHeight / 2; });
+  const next = at.findIndex(y => y > 0);
+  const p = !motion ? 0 : next < 0 ? at.length - 1.001 : next ? next - 1 + at[next - 1] / (at[next - 1] - at[next]) : 0;
+  /* the characters step back behind text: strongly under it, softly around it. Out of 255. */
+  if (veiled !== scrollY + innerWidth * 1e6) {
+    veiled = scrollY + innerWidth * 1e6;
+    const { cols, rows, cw, ch } = backdrop.size(), cells = new Uint8Array(cols * rows).fill(VEIL[0]);
+    const boxes = texts.map(t => t.getBoundingClientRect()).filter(r => r.width && r.bottom > -40 && r.top < innerHeight + 40 && r.right > 0 && r.left < innerWidth);
+    for (const [pad, level] of [[30, VEIL[1]], [12, VEIL[2]]]) for (const r of boxes) {
+      const x0 = clamp(Math.floor((r.left - pad) / cw), 0, cols), x1 = clamp(Math.ceil((r.right + pad) / cw), 0, cols);
+      const y0 = clamp(Math.floor((r.top - pad) / ch), 0, rows), y1 = clamp(Math.ceil((r.bottom + pad) / ch), 0, rows);
+      for (let y = y0; y < y1; y++) cells.fill(level, (rows - 1 - y) * cols + x0, (rows - 1 - y) * cols + x1);
+    }
+    backdrop.veil(cells);
+  }
+  backdrop.draw(p, motion ? clock : 3.2, pointer);
+}
+
 /* Scroll progress: --p runs from 0 to 1 on each scene */
 const scenes = [...document.querySelectorAll('[data-scene]')];
 const pictures = new Map();
 const sideways = matchMedia('(min-width: 801px)');
 const pointer = [0, 0];
-let queued = false, clock = 0;
+let queued = false, clock = 0, backdrop, veiled;
 function update() {
   queued = false;
   for (const scene of scenes) {
@@ -79,6 +107,7 @@ function update() {
     scene.style.setProperty('--p', p.toFixed(4));
     pictures.get(scene)?.draw(p, clock, pointer);
   }
+  if (backdrop) drawBackdrop();
 }
 function queue() { if (!queued) { queued = true; requestAnimationFrame(update); } }
 
@@ -90,10 +119,7 @@ function tick(now) {
   if (now - last >= 80) {
     clock += Math.min(now - last, 100) / 1000;
     last = now;
-    for (const scene of pictures.keys()) {
-      const { top, bottom } = scene.getBoundingClientRect();
-      if (top < innerHeight && bottom > 0) { queue(); break; }
-    }
+    queue();
   }
   requestAnimationFrame(tick);
 }
@@ -106,22 +132,31 @@ pause.addEventListener('click', () => {
 async function startAscii() {
   await document.fonts.load('700 40px "Martian Mono"').catch(() => {});
   root.classList.add('ascii');
-  for (const canvas of document.querySelectorAll('[data-ascii]')) {
-    const picture = asciiScene(canvas);
-    if (picture) pictures.set(canvas.closest('[data-scene]'), picture);
-  }
-  if (!pictures.size) { root.classList.remove('ascii'); return; }
-  if (!motion) { for (const s of pictures.values()) s.draw(s.still, 3.2); return; }
-  pause.hidden = false;
-  addEventListener('pointermove', e => {
-    if (e.pointerType === 'mouse') { pointer[0] = e.clientX / innerWidth * 2 - 1; pointer[1] = 1 - e.clientY / innerHeight * 2; queue(); }
-  }, { passive: true });
-  requestAnimationFrame(tick);
+  const back = document.querySelector('.backdrop');
+  if (motion) {
+    addEventListener('pointermove', e => {
+      if (e.pointerType === 'mouse') { pointer[0] = e.clientX / innerWidth * 2 - 1; pointer[1] = 1 - e.clientY / innerHeight * 2; queue(); }
+    }, { passive: true });
+    requestAnimationFrame(tick);
+  } else addEventListener('scroll', () => backdrop && drawBackdrop(), { passive: true });
+  /* each scene appears as soon as it is ready; until then its still picture shows */
+  await Promise.all([...document.querySelectorAll('canvas')].map(async canvas => {
+    const picture = await asciiScene(canvas);
+    if (!picture) return;
+    if (canvas === back) backdrop = picture;
+    else pictures.set(canvas.closest('[data-scene]'), picture);
+    if (motion) { pause.hidden = false; queue(); }
+    else if (canvas === back) drawBackdrop();
+    else picture.draw(picture.still, 3.2);
+  }));
+  if (!pictures.size) root.classList.remove('ascii');
 }
 
 addEventListener('resize', () => {
   for (const s of pictures.values()) { s.resize(); if (!motion) s.draw(s.still, 3.2); }
-  if (motion) queue();
+  backdrop?.resize();
+  veiled = null;
+  if (motion) queue(); else if (backdrop) drawBackdrop();
 });
 
 if (motion) {
